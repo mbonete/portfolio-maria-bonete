@@ -115,6 +115,10 @@
 /* Until both faces have loaded, text whose place depends on their exact letters waits unseen
    (fonts-wait.ts): the facts tucked into the name, and the blog's reading column and list. */
 html[data-fonts="wait"] :is(.lf-tag, .lf-p-read, .lf-bi) { visibility: hidden; }
+/* The name itself waits unseen for its face anyway (font-display: block); when it waited, it fades in
+   (the facts in it with it), like the studio below it. */
+html[data-fonts] .lf-name { transition: opacity 280ms var(--ease); }
+html[data-fonts="wait"] .lf-name { opacity: 0; }
 .lf-tuck { position: relative; }
 /* A fact tucked into the space above the small letters, resting just over their x-height (Hina
    Mincho: descent 0.287em, x-height 0.38em). */

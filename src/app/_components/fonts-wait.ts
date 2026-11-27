@@ -13,7 +13,7 @@ export const FONTS_WAIT = `(() => {
     .map((family) => "1em " + family);
   if (!document.fonts || faces.every((f) => document.fonts.check(f))) return;
   root.dataset.fonts = "wait";
-  const show = () => { delete root.dataset.fonts; };
+  const show = () => { root.dataset.fonts = "in"; };
   Promise.all(faces.map((f) => document.fonts.load(f))).then(show, show);
   setTimeout(show, 3000);
 })();`;
