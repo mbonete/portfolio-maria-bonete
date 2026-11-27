@@ -1,6 +1,6 @@
 # Maria Bonete's portfolio
 
-The source of [mariabonete.netlify.app](https://mariabonete.netlify.app): my work as a full-stack developer, web and mobile (React Native and native Android), with case studies for Marine Wobbles, Quote & Nod and Doorplate.
+The source of [mariabonete.com](https://www.mariabonete.com): my work as a full-stack developer, web and mobile (React Native and native Android), with case studies for Marine Wobbles, Quote & Nod and Doorplate.
 
 ## Stack
 
@@ -13,7 +13,7 @@ Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4, deployed on Ne
 - **Demo videos** play from YouTube's privacy-enhanced domain, and nothing from YouTube loads until you press play.
 - **Most of the copy** lives in `src/content.ts`, and all of it follows the writing rules in `CLAUDE.md`. `PRODUCT.md` describes the audience and the constraints, and `docs/` records design decisions.
 
-How I built it with coding agents is on the site: [How this site was built](https://mariabonete.netlify.app/how-this-site-was-built).
+How I built it with coding agents is on the site: [How this site was built](https://www.mariabonete.com/how-this-site-was-built).
 
 ## Running it
 

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-// Where the site is published: link previews need full addresses for their page and image. Switch to
-// https://mariabonete.com once quill serves it over HTTPS.
-export const siteUrl = new URL("https://mariabonete.netlify.app");
+// Where the site is published: link previews need full addresses for their page and image. The www
+// host is the one that answers; mariabonete.com redirects to it.
+export const siteUrl = new URL("https://www.mariabonete.com");
 
 // The images in public/og (1200x630), made from the site itself, and what each one shows.
 const images = {
