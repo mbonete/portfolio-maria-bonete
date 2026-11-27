@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent, type PointerEvent as PointerEventR, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent as PointerEventR, type ReactNode } from "react";
 import { BREEZE, CUTOUTS, FLASH_HEAD, FRAME, HIT, HIT_GREY, LIGHTS, SWAPS, TARGETS } from "./studio-layers";
+import { STUDIO_PREVIEW } from "./studio-preview";
 
 // The hero's object: the studio, rendered in Blender (tools/studio), on the blue ground under the
 // name. Nine things in it answer a click or tap, all but the monitors with a sound: the conga gives a
@@ -34,7 +35,7 @@ const LABEL: Record<Thing, string> = {
 const SILENT: Thing[] = ["monitors"]; // things that answer without a sound
 const WIDTHS = [1200, 1800, 2400];
 const REACH = { mouse: 18, touch: 30 }; // CSS px around each silhouette
-const CUE_AFTER = 600; // ms from the room's image loading to the computer coming on
+const CUE_AFTER = 600; // ms from the computer's layers loading (after the studio appears) to it coming on
 // The computer coming on, in beats, one every `every` ms; on each, all at once, the tower's
 // lights move to their next colour (round to their own on the last beat), the keyboard's LEDs flare as
 // if someone typed and the code on the middle monitor flicks on. 4 beats of 1250 ms: 5 s in all.
@@ -167,7 +168,8 @@ function play(t: Thing) {
 }
 
 // One layer of the stack, placed over its box in the frame.
-function Layer({ name, box, className = "", ref }: { name: string; box: Box; className?: string; ref?: (el: HTMLImageElement | null) => void }) {
+// `part`: shown at rest, so the studio waits for it before appearing (see studio-reveal.ts).
+function Layer({ name, box, className = "", part, ref }: { name: string; box: Box; className?: string; part?: boolean; ref?: (el: HTMLImageElement | null) => void }) {
   const f = box.w / FRAME.w;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- art-directed srcset, not next/image
@@ -183,6 +185,7 @@ function Layer({ name, box, className = "", ref }: { name: string; box: Box; cla
       alt=""
       aria-hidden
       draggable={false}
+      data-part={part ? "" : undefined}
     />
   );
 }
@@ -199,6 +202,23 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
   const ideAt = useRef(0); // the monitor's code: the first line shown, counted from the strip's top
   const ideAnim = useRef<Animation | null>(null);
   const keep = (key: string) => (el: HTMLElement | null) => void (els.current[key] = el);
+  // The layers hidden at rest (the computer's colours, the painting's stages, the keyboard's and the
+  // flash's light, the monitor's code) load only once the studio has appeared, so on arrival the room
+  // and the things standing in it have the connection to themselves.
+  const [extras, setExtras] = useState(false);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    if (box.dataset.reveal !== "wait") return setExtras(true);
+    const mo = new MutationObserver(() => {
+      if (box.dataset.reveal === "wait") return;
+      mo.disconnect();
+      setExtras(true);
+    });
+    mo.observe(box, { attributes: true, attributeFilter: ["data-reveal"] });
+    return () => mo.disconnect();
+  }, []);
 
   useEffect(() => {
     let gone = false;
@@ -230,13 +250,12 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
     };
   }, []);
 
-  // As soon as the room is up (CUE_AFTER ms after its image loads) and while it is at least half in view,
+  // As soon as the room is up (CUE_AFTER ms after the computer's layers load) and while it is at least half in view,
   // the computer comes on (CUE), silently, unless something has been clicked already; a click stops what
   // is left of it. Not with reduced motion.
   useEffect(() => {
     const box = boxRef.current;
-    const room = box?.querySelector("img");
-    if (!box || !room || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!extras || !box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let gone = false;
     let seen = false; // the studio at least half in view
     let ready = false; // the room shown for CUE_AFTER ms
@@ -260,11 +279,8 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
       { threshold: 0.5 },
     );
     io.observe(box);
-    const shown = new Promise<void>((r) => {
-      if (room.complete) r();
-      room.addEventListener("load", () => r(), { once: true });
-      room.addEventListener("error", () => r(), { once: true });
-    });
+    const layers = ["tower-1", "tower-2", "tower-3", "keys", "ide-strip", "ide-glow"].map((k) => els.current[k]);
+    const shown = Promise.all(layers.map((img) => (img instanceof HTMLImageElement ? img.decode().catch(() => {}) : undefined)));
     void shown.then(() => {
       wait = window.setTimeout(() => {
         ready = true;
@@ -277,7 +293,7 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
       clearTimeout(wait);
       steps.forEach(clearTimeout);
     };
-  }, []);
+  }, [extras]);
 
   function scroll(flicks = 2, every = FLICK_EVERY) {
     const strip = els.current["ide-strip"];
@@ -441,7 +457,15 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
     <>
       <div className="lf-stage">
         {name}
-        <div className="lf-object lf-studio" ref={boxRef} onClick={onClick} onPointerMove={onPointerMove}>
+        {/* data-reveal is set by the page's inline script before React loads (studio-reveal.ts). */}
+        <div
+          className="lf-object lf-studio"
+          ref={boxRef}
+          onClick={onClick}
+          onPointerMove={onPointerMove}
+          style={{ "--preview": STUDIO_PREVIEW } as React.CSSProperties}
+          suppressHydrationWarning
+        >
           {/* eslint-disable-next-line @next/next/no-img-element -- art-directed srcset, not next/image */}
           <img
             src="/studio/studio-1200.webp"
@@ -452,29 +476,34 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
             alt="A studio set out on the blue ground: a gold-leaf folding screen painted with a violet stream and a plum branch, a potted monstera, a desk with three monitors showing Prompt Beach, a code editor and Switchboard, a computer with lit fans, a plush capybara in a scarf, a coffee tray, a stack of books with a camera on top, maracas, a conga, and an easel holding an unfinished abstract painting, a palette at its foot."
             fetchPriority="high"
             draggable={false}
+            data-part=""
           />
           <div className="lf-ide" ref={keep("ide")} aria-hidden>
             <div className="lf-ide-win" style={{ width: IDE.win.w, height: IDE.win.h, transform: `matrix3d(${IDE.matrix.join(",")})` }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- a texture drawn through a transform */}
-              <img ref={keep("ide-strip")} src="/studio/ide-strip.webp" alt="" draggable={false} />
+              {extras && <img ref={keep("ide-strip")} src="/studio/ide-strip.webp" alt="" draggable={false} />}
             </div>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element -- a layer of the render */}
-          <img className="lf-layer lf-ide-glow" ref={keep("ide-glow")} src="/studio/ide-glow.webp" style={at(IDE.glow)} alt="" aria-hidden draggable={false} />
-          {(["tower", "easel"] as const).flatMap((r) =>
-            Array.from({ length: SWAPS[r].count }, (_, k) => (
-              <Layer
-                key={`${r}-${k + 1}`}
-                name={`${r}-${r === "tower" ? "p" : "s"}${k + 1}`}
-                box={SWAPS[r]}
-                className="lf-swap"
-                ref={keep(`${r}-${k + 1}`)}
-              />
-            )),
+          {extras && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- a layer of the render */}
+              <img className="lf-layer lf-ide-glow" ref={keep("ide-glow")} src="/studio/ide-glow.webp" style={at(IDE.glow)} alt="" aria-hidden draggable={false} />
+              {(["tower", "easel"] as const).flatMap((r) =>
+                Array.from({ length: SWAPS[r].count }, (_, k) => (
+                  <Layer
+                    key={`${r}-${k + 1}`}
+                    name={`${r}-${r === "tower" ? "p" : "s"}${k + 1}`}
+                    box={SWAPS[r]}
+                    className="lf-swap"
+                    ref={keep(`${r}-${k + 1}`)}
+                  />
+                )),
+              )}
+              <Layer name="keys" box={LIGHTS.keys} className="lf-glow" ref={keep("keys")} />
+              <Layer name="flash" box={LIGHTS.flash} className="lf-glow" ref={keep("camera")} />
+            </>
           )}
-          <Layer name="keys" box={LIGHTS.keys} className="lf-glow" ref={keep("keys")} />
-          <Layer name="flash" box={LIGHTS.flash} className="lf-glow" ref={keep("camera")} />
-          <Layer name="monstera" box={CUTOUTS.monstera} ref={keep("monstera")} />
+          <Layer name="monstera" box={CUTOUTS.monstera} ref={keep("monstera")} part />
           <canvas
             ref={keep("monstera-canvas")}
             className="lf-layer lf-breeze"
@@ -482,7 +511,7 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
             aria-hidden
           />
           {(["capybara", "conga", "maracas"] as const).map((t) => (
-            <Layer key={t} name={t} box={CUTOUTS[t]} className={`lf-layer-${t}`} ref={keep(t)} />
+            <Layer key={t} name={t} box={CUTOUTS[t]} className={`lf-layer-${t}`} ref={keep(t)} part />
           ))}
           <span
             ref={keep("burst")}

@@ -136,6 +136,24 @@
   -webkit-user-select: none;
 }
 .lf-object > * { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+/* On arrival, until the room and the things standing in it have loaded, their place holds the studio's
+   blurred preview (studio-preview.ts); then the render fades in over it and the preview goes, so the
+   studio comes into focus in one piece (studio-reveal.ts sets data-reveal). Opacity only: nothing moves. */
+.lf-studio[data-reveal]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--preview) center / 100% 100% no-repeat;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease) 250ms;
+}
+.lf-studio[data-reveal="in"]::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .lf-studio[data-reveal]::before { transition: none; }
+}
+.lf-studio[data-reveal] > img[data-part] { transition: opacity 450ms var(--ease); }
+.lf-studio[data-reveal="wait"] > img[data-part] { opacity: 0; }
 /* The interactive layers sit on the studio at their place in its frame (StudioScene sets each box). */
 .lf-studio > .lf-layer { position: absolute; height: auto; pointer-events: none; }
 .lf-layer-conga { transform-origin: 50% 97%; }

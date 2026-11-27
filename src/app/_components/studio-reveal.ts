@@ -1,0 +1,20 @@
+// Inlined in the page right after the studio, so it runs as the HTML is read, before React loads: the
+// studio waits unseen until the room and the things standing in it (the images marked data-part) have
+// loaded and decoded, then appears in one piece (site.css fades it in). A slow connection never shows
+// the room drawn halfway or a capybara floating over a floor that hasn't arrived. Without JavaScript,
+// or on a visit where they are already cached, nothing is hidden. After 6 s it shows whatever is there.
+export const STUDIO_REVEAL = `(() => {
+  const box = document.querySelector(".lf-studio");
+  if (!box) return;
+  const parts = [...box.querySelectorAll("img[data-part]")];
+  const here = (img) => img.complete && img.naturalWidth > 0;
+  if (parts.every(here)) return;
+  box.dataset.reveal = "wait";
+  const show = () => { box.dataset.reveal = "in"; };
+  Promise.all(parts.map((img) => new Promise((done) => {
+    if (here(img)) return done();
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  }).then(() => img.decode().catch(() => {})))).then(show);
+  setTimeout(show, 6000);
+})();`;
