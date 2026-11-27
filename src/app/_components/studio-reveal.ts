@@ -1,8 +1,12 @@
-// Inlined in the page right after the studio, so it runs as the HTML is read, before React loads: the
-// studio waits unseen until the room and the things standing in it (the images marked data-part) have
-// loaded and decoded, then appears in one piece (site.css fades it in). A slow connection never shows
-// the room drawn halfway or a capybara floating over a floor that hasn't arrived. Without JavaScript,
-// or on a visit where they are already cached, nothing is hidden. After 6 s it shows whatever is there.
+// Inlined in the page right after the hero, so it runs as the HTML is read, before React loads.
+//
+// The studio waits unseen until the room and the things standing in it (the images marked data-part)
+// have loaded and decoded, then appears in one piece (site.css fades it in over its blurred preview). A
+// slow connection never shows the room drawn halfway or a capybara floating over a floor that hasn't
+// arrived. After 6 s it shows whatever is there.
+//
+// Without JavaScript, or on a visit where all of it is already here, nothing is hidden. (The text that
+// waits for the fonts is handled by fonts-wait.ts.)
 export const STUDIO_REVEAL = `(() => {
   const box = document.querySelector(".lf-studio");
   if (!box) return;

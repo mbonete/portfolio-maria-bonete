@@ -13,6 +13,11 @@
   --close-fg: #fbf5e9;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(20px, 5vw, 88px);
+  /* A character's width, for measures: Instrument Sans's and Hina Mincho's ch, in em, as Chrome computes
+     them. The ch unit itself would measure the stand-in font until the real one arrives, so a column
+     would start narrower and widen when it does. */
+  --ch: 0.666em;
+  --ch-display: 0.5em;
 
   background: var(--paper);
   color: var(--ink);
@@ -107,6 +112,9 @@
   pointer-events: none;
 }
 .lf-name-ghost { color: transparent; user-select: none; }
+/* Until both faces have loaded, text whose place depends on their exact letters waits unseen
+   (fonts-wait.ts): the facts tucked into the name, and the blog's reading column and list. */
+html[data-fonts="wait"] :is(.lf-tag, .lf-p-read, .lf-bi) { visibility: hidden; }
 .lf-tuck { position: relative; }
 /* A fact tucked into the space above the small letters, resting just over their x-height (Hina
    Mincho: descent 0.287em, x-height 0.38em). */
@@ -135,9 +143,11 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.lf-object > * { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.lf-object > *, .lf-object > picture > img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+/* The room and the things standing in it come as AVIF with a WebP fallback; the <picture> adds no box. */
+.lf-object > picture { display: contents; }
 /* On arrival, until the room and the things standing in it have loaded, their place holds the studio's
-   blurred preview (studio-preview.ts); then the render fades in over it and the preview goes, so the
+   blurred preview (studio-preview.ts); then the render fades in over it (280ms) and the preview goes, so the
    studio comes into focus in one piece (studio-reveal.ts sets data-reveal). Opacity only: nothing moves. */
 .lf-studio[data-reveal]::before {
   content: "";
@@ -146,16 +156,16 @@
   z-index: -1;
   background: var(--preview) center / 100% 100% no-repeat;
   pointer-events: none;
-  transition: opacity 300ms var(--ease) 250ms;
+  transition: opacity 220ms var(--ease) 160ms;
 }
 .lf-studio[data-reveal="in"]::before { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .lf-studio[data-reveal]::before { transition: none; }
 }
-.lf-studio[data-reveal] > img[data-part] { transition: opacity 450ms var(--ease); }
-.lf-studio[data-reveal="wait"] > img[data-part] { opacity: 0; }
+.lf-studio[data-reveal] img[data-part] { transition: opacity 280ms var(--ease); }
+.lf-studio[data-reveal="wait"] img[data-part] { opacity: 0; }
 /* The interactive layers sit on the studio at their place in its frame (StudioScene sets each box). */
-.lf-studio > .lf-layer { position: absolute; height: auto; pointer-events: none; }
+.lf-studio .lf-layer { position: absolute; height: auto; pointer-events: none; }
 .lf-layer-conga { transform-origin: 50% 97%; }
 .lf-layer-maracas { transform-origin: 50% 55%; }
 .lf-layer-capybara { transform-origin: 50% 95%; }
@@ -467,7 +477,7 @@
 .lf-facts dt { font-weight: 600; }
 .lf-facts dd { margin: 0; }
 
-.lf-band-copy { grid-area: copy; align-self: end; display: grid; gap: 14px; max-width: 40ch; padding-top: 32px; }
+.lf-band-copy { grid-area: copy; align-self: end; display: grid; gap: 14px; max-width: calc(40 * var(--ch)); padding-top: 32px; }
 .lf-status { font-weight: 600; }
 .lf-summary { font-size: 1.125rem; line-height: 1.5; }
 .lf-stack { font-size: 0.875rem; color: color-mix(in oklab, var(--fg) 78%, var(--band)); }
@@ -525,11 +535,11 @@
   background: var(--ink);
   color: var(--paper);
 }
-.lf-ai h2 { font-size: clamp(3rem, 8vw, 7.5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 12ch; }
+.lf-ai h2 { font-size: clamp(3rem, 8vw, 7.5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: calc(12 * var(--ch-display)); }
 /* The heading and the line naming the tools. On wide screens they share the practices' grid: the
    heading across the first columns, the line in the last one, level with the heading's foot. */
 .lf-ai-head { display: grid; gap: 40px clamp(32px, 4vw, 64px); }
-.lf-ai-intro { max-width: 34ch; font-size: 1.125rem; }
+.lf-ai-intro { max-width: calc(34 * var(--ch)); font-size: 1.125rem; }
 @media (min-width: 1100px) {
   .lf-ai-head { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
   .lf-ai-head h2 { grid-column: 1 / -2; }
@@ -550,7 +560,7 @@
 .lf-principles p a:hover { text-underline-offset: 6px; }
 /* The site itself as the case study: the section's last word, in the display face. */
 .lf-built {
-  max-width: 30ch;
+  max-width: calc(30 * var(--ch-display));
   margin-top: clamp(64px, 8vw, 112px);
   font-family: var(--font-f-display), serif;
   font-size: clamp(1.75rem, 3.2vw, 2.75rem);
@@ -653,7 +663,7 @@
 /* The page's colour is set once on the page, so its top bar and head always match; dark grounds get light ink. */
 .lf-cs-page[data-tone="dark"] :is(.lf-cs-top, .lf-cs-head) { --fg: #fbf5e9; color: var(--fg); }
 .lf-cs-head h1 { margin-top: 10px; font-size: clamp(3.6rem, 13vw, 13rem); line-height: 0.88; letter-spacing: -0.025em; }
-.lf-cs-lede { max-width: 52ch; margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; }
+.lf-cs-lede { max-width: calc(52 * var(--ch)); margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.45; }
 .lf-cs-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: clamp(28px, 3vw, 40px); }
 .lf-cs-links a { text-decoration: underline; text-underline-offset: 5px; font-weight: 600; }
 /* A project shown as objects rather than a demo video: the band's composition under the lede. */
@@ -800,7 +810,7 @@
 }
 .lf-cs-numbers div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
 .lf-cs-numbers dd { margin: 0; font-family: var(--font-f-display), serif; font-size: clamp(2.5rem, 5vw, 4.75rem); line-height: 0.9; }
-.lf-cs-numbers dt { max-width: 18ch; font-size: 0.875rem; color: color-mix(in oklab, var(--paper) 78%, var(--ink)); }
+.lf-cs-numbers dt { max-width: calc(18 * var(--ch)); font-size: 0.875rem; color: color-mix(in oklab, var(--paper) 78%, var(--ink)); }
 
 .lf-cs-sec {
   display: grid;
@@ -815,7 +825,7 @@
   align-self: start;
   position: sticky;
   top: 24px;
-  max-width: 14ch;
+  max-width: calc(14 * var(--ch-display));
   font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1.04;
   letter-spacing: -0.015em;
@@ -896,14 +906,14 @@
 .lf-p-top { display: flex; justify-content: space-between; gap: 24px; padding: 22px 0 0; font-size: 0.875rem; }
 .lf-p-top a { padding-block: 6px; text-decoration: underline; text-underline-offset: 6px; }
 .lf-p-head { margin-top: clamp(28px, 4vw, 48px); }
-.lf-p-head h1 { max-width: 20ch; font-size: clamp(2.2rem, 3.7vw, 3.35rem); line-height: 1.04; letter-spacing: -0.02em; }
+.lf-p-head h1 { max-width: calc(20 * var(--ch-display)); font-size: clamp(2.2rem, 3.7vw, 3.35rem); line-height: 1.04; letter-spacing: -0.02em; }
 .lf-p-byline { margin-top: 14px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ink) 74%, var(--paper)); }
 .lf-p-byline a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-.lf-p-intro { max-width: 60ch; margin-top: 18px; font-size: clamp(1.125rem, 1.35vw, 1.1875rem); line-height: 1.55; }
+.lf-p-intro { max-width: calc(60 * var(--ch)); margin-top: 18px; font-size: clamp(1.125rem, 1.35vw, 1.1875rem); line-height: 1.55; }
 .lf-p-intro + .lf-p-intro { margin-top: 10px; }
 
 /* The contents: the rules by number, then the sections after them. */
-.lf-p-toc { max-width: 60ch; margin-top: clamp(28px, 3.5vw, 40px); }
+.lf-p-toc { max-width: calc(60 * var(--ch)); margin-top: clamp(28px, 3.5vw, 40px); }
 .lf-p-toc > p { font-size: 0.875rem; font-weight: 600; }
 .lf-p-toc ol { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); }
 .lf-p-toc li { border-bottom: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); }
@@ -914,7 +924,7 @@
 .lf-p-toc .lf-p-n { font-size: 1.1875rem; line-height: 1; }
 
 /* A rule: its number and statement in the display face, then its text. */
-.lf-p-sec { max-width: 68ch; margin-top: clamp(40px, 4.5vw, 56px); }
+.lf-p-sec { max-width: calc(68 * var(--ch)); margin-top: clamp(40px, 4.5vw, 56px); }
 .lf-p-sec h2 { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: baseline; font-size: clamp(1.55rem, 2.1vw, 1.9rem); line-height: 1.14; letter-spacing: -0.01em; scroll-margin-top: 24px; }
 .lf-p-sec h2:not(:has(.lf-p-n)) { display: block; }
 .lf-p-text { margin-top: 12px; font-size: 1.125rem; line-height: 1.62; }
@@ -931,7 +941,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 36px;
-  max-width: 68ch;
+  max-width: calc(68 * var(--ch));
   margin-top: clamp(48px, 6vw, 72px);
   padding-top: 18px;
   border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent);
@@ -1070,7 +1080,7 @@
 .lf-bi-list { display: grid; gap: clamp(28px, 3.5vw, 44px); margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
 .lf-bi-list > li {
   display: grid;
-  grid-template-columns: minmax(0, 260px) minmax(0, 64ch);
+  grid-template-columns: minmax(0, 260px) minmax(0, calc(64 * var(--ch)));
   gap: 20px clamp(28px, 3.5vw, 56px);
   align-items: start;
   padding-top: clamp(28px, 3.5vw, 44px);
@@ -1083,8 +1093,8 @@
 .lf-bi-text h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .lf-bi-text h2 a:hover { text-decoration-thickness: 2px; }
 .lf-bi-text .lf-p-byline { margin-top: 10px; }
-.lf-bi-summary { max-width: 56ch; margin-top: 10px; font-size: 1.0625rem; line-height: 1.5; }
-.lf-bi-rules { max-width: 56ch; margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); }
+.lf-bi-summary { max-width: calc(56 * var(--ch)); margin-top: 10px; font-size: 1.0625rem; line-height: 1.5; }
+.lf-bi-rules { max-width: calc(56 * var(--ch)); margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); }
 .lf-bi-rules li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); align-items: baseline; padding: 6px 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); font-size: 0.9375rem; }
 .lf-bi-rules .lf-p-n { font-size: 1.0625rem; }
 
@@ -1187,7 +1197,7 @@
   }
   .lf-foot { flex-direction: column; align-items: stretch; gap: 28px; margin-top: 12px; }
   .lf-intro { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .lf-role { max-width: 32ch; }
+  .lf-role { max-width: calc(32 * var(--ch)); }
   .lf-role-wide { display: none; }
   .lf-role-narrow { display: inline; }
   .lf-band { grid-template-columns: 1fr; grid-template-areas: "title" "object" "copy"; }

@@ -171,14 +171,16 @@ function play(t: Thing) {
 // `part`: shown at rest, so the studio waits for it before appearing (see studio-reveal.ts).
 function Layer({ name, box, className = "", part, ref }: { name: string; box: Box; className?: string; part?: boolean; ref?: (el: HTMLImageElement | null) => void }) {
   const f = box.w / FRAME.w;
-  return (
+  const set = (ext: string) => WIDTHS.map((s) => `/studio/${name}-${s}.${ext} ${Math.round((box.w * s) / FRAME.w)}w`).join(", ");
+  const sizes = `(max-width: 760px) calc(96vw * ${f.toFixed(4)}), calc(80vw * ${f.toFixed(4)})`;
+  const img = (
     // eslint-disable-next-line @next/next/no-img-element -- art-directed srcset, not next/image
     <img
       ref={ref}
       className={`lf-layer ${className}`}
       src={`/studio/${name}-1200.webp`}
-      srcSet={WIDTHS.map((s) => `/studio/${name}-${s}.webp ${Math.round((box.w * s) / FRAME.w)}w`).join(", ")}
-      sizes={`(max-width: 760px) calc(96vw * ${f.toFixed(4)}), calc(80vw * ${f.toFixed(4)})`}
+      srcSet={set("webp")}
+      sizes={sizes}
       width={box.w}
       height={box.h}
       style={{ left: pct(box.x, FRAME.w), top: pct(box.y, FRAME.h), width: pct(box.w, FRAME.w) }}
@@ -187,6 +189,15 @@ function Layer({ name, box, className = "", part, ref }: { name: string; box: Bo
       draggable={false}
       data-part={part ? "" : undefined}
     />
+  );
+  // What the studio waits for comes as AVIF too (tools/studio/avif.sh), about 40% of the bytes.
+  return part ? (
+    <picture>
+      <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+      {img}
+    </picture>
+  ) : (
+    img
   );
 }
 
@@ -466,18 +477,20 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
           style={{ "--preview": STUDIO_PREVIEW } as React.CSSProperties}
           suppressHydrationWarning
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- art-directed srcset, not next/image */}
-          <img
-            src="/studio/studio-1200.webp"
-            srcSet={WIDTHS.map((w) => `/studio/studio-${w}.webp ${w}w`).join(", ")}
-            sizes="(max-width: 760px) 96vw, 80vw"
-            width={FRAME.w}
-            height={FRAME.h}
-            alt="A studio set out on the blue ground: a gold-leaf folding screen painted with a violet stream and a plum branch, a potted monstera, a desk with three monitors showing Prompt Beach, a code editor and Switchboard, a computer with lit fans, a plush capybara in a scarf, a coffee tray, a stack of books with a camera on top, maracas, a conga, and an easel holding an unfinished abstract painting, a palette at its foot."
-            fetchPriority="high"
-            draggable={false}
-            data-part=""
-          />
+          <picture>
+            <source type="image/avif" srcSet={WIDTHS.map((w) => `/studio/studio-${w}.avif ${w}w`).join(", ")} sizes="(max-width: 760px) 96vw, 80vw" />
+            <img
+              src="/studio/studio-1200.webp"
+              srcSet={WIDTHS.map((w) => `/studio/studio-${w}.webp ${w}w`).join(", ")}
+              sizes="(max-width: 760px) 96vw, 80vw"
+              width={FRAME.w}
+              height={FRAME.h}
+              alt="A studio set out on the blue ground: a gold-leaf folding screen painted with a violet stream and a plum branch, a potted monstera, a desk with three monitors showing Prompt Beach, a code editor and Switchboard, a computer with lit fans, a plush capybara in a scarf, a coffee tray, a stack of books with a camera on top, maracas, a conga, and an easel holding an unfinished abstract painting, a palette at its foot."
+              fetchPriority="high"
+              draggable={false}
+              data-part=""
+            />
+          </picture>
           <div className="lf-ide" ref={keep("ide")} aria-hidden>
             <div className="lf-ide-win" style={{ width: IDE.win.w, height: IDE.win.h, transform: `matrix3d(${IDE.matrix.join(",")})` }}>
               {/* eslint-disable-next-line @next/next/no-img-element -- a texture drawn through a transform */}

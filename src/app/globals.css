@@ -6,3 +6,23 @@ body {
   background: #f6f0e3;
   color: #17130f;
 }
+
+/* The fonts' stand-ins until they arrive, sized so their text takes the same width as the real face's
+   (measured in the page: the name at 1024 to 2000 px wide, the top bar's links), so the swap moves
+   nothing. Vertical metrics as next/font computed them. */
+@font-face {
+  font-family: "Hina Mincho Fallback";
+  src: local("Times New Roman");
+  ascent-override: 129.51%;
+  descent-override: 32.15%;
+  line-gap-override: 0%;
+  size-adjust: 92.7%;
+}
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial");
+  ascent-override: 94.42%;
+  descent-override: 24.33%;
+  line-gap-override: 0%;
+  size-adjust: 104.71%;
+}
