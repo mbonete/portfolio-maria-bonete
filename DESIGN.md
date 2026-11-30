@@ -142,7 +142,7 @@ A warm ink-on-cream base with whole fields of saturated colour, one per section,
 - **Lacquer** (`ink` as `--close`, with Light Ink text): the closing ground, the black lacquer of the screen's frame. Holds the contact and the footer line as one block at the end of the home page, every case study, "How this site was built" and the blog list. Articles end on paper instead.
 
 ### Tertiary
-- **Screen Gold** (`gold`): the gold of the screen's fittings. Used only as a line: the bottom border of the fixed narrow top bar, and the 2px inset underline on the current rule in an article's contents.
+- **Screen Gold** (`gold`): the gold of the screen's fittings. Used only as a line: the bottom border of the fixed narrow top bar, the 2px inset underline on the current rule in an article's contents, and the same line under the role being read on Experience's time scale.
 
 ### Project grounds
 Each project owns one flat ground, used for its home band, its case-study head and top bar, and any article about it (its side panel and its report on the blog's desk). An article can take a cover colour of its own instead, so two articles about one project don't repeat its colour: coral (#f98f99, light tone, the game's own pink) for the Google Play purchases article, and ink for the take-home test article, which belongs to no project. `data-tone="dark"` grounds switch the section ink to Light Ink.
@@ -175,10 +175,10 @@ Each project owns one flat ground, used for its home band, its case-study head a
 ### Hierarchy
 - **Display** (400, sized from one unit shared with the studio and bounded by the window's height, line-height 0.75, -0.035em): the name in the hero only. The studio keeps the same place under the letters at every width.
 - **Headline** (400, line-height 0.88 to 0.92, -0.02 to -0.025em): project names on the bands (`headline-band`), case-study titles (`headline-case`), section titles such as Work, Experience and Get in touch (`headline-section`; the contact title runs larger, to 12rem).
-- **Title** (400, 1.04 line-height): sticky case-study section headings; article titles (clamp(2.2rem, 3.7vw, 3.35rem)); rule headings in articles (clamp(1.55rem, 2.1vw, 1.9rem), 1.14).
+- **Title** (400, 1.04 line-height): case-study section names in the spec sheet (clamp(1.375rem, 1.8vw, 1.625rem)); the companies in Experience (clamp(1.75rem, 2.6vw, 2.5rem)); article titles (clamp(2.2rem, 3.7vw, 3.35rem)); rule headings in articles (clamp(1.55rem, 2.1vw, 1.9rem), 1.14).
 - **Display links** (`title-link`): the contact addresses and the end links of the case studies, set in the display face and underlined.
 - **Numerals**: rule and chapter numbers, the case-study numbers strip (to 4.75rem) and the purchase-flow steps are in the display face with lining figures.
-- **Body** (400, 1rem, 1.55): default text. Case-study body 1.0625rem in a 34em column; experience text grows with the screen from 1rem to 1.25rem in a 36em column, its stack lines from 0.875rem to 1rem; article text 1.125rem/1.62 in a 68ch column (1.0625rem under 760px); ledes and intros 1.125-1.375rem.
+- **Body** (400, 1rem, 1.55): default text. Case-study body 1.0625rem/1.6 in a 40em column; experience text 1.0625rem in a 40em column, its dates 0.9375rem and stack lines 0.875rem; article text 1.125rem/1.62 in a 68ch column (1.0625rem under 760px); ledes and intros 1.125-1.375rem.
 - **Label** (0.875rem): top bars, stack lines, captions, dates and table heads. Weight 600 only for facts terms, status lines, table heads and the current rule; 500 for button labels.
 
 ### Named Rules
@@ -188,7 +188,7 @@ Each project owns one flat ground, used for its home band, its case-study head a
 
 ## Layout
 
-A full-bleed stack of sections, each its own ground, padded by one fluid gutter (`spacing.gutter`) on both sides. Inside, a 5:7 two-column grid with a fluid column gap (`spacing.column-gap`) is the recurring split: the work index (title beside list), every band (copy beside object, under a full-width name), every case-study section and the experience section (sticky heading beside the body; experience stacks each role, company, role and dates, points and stack, in one reading column, so the eye never crosses the page within a role) and the contact section (heading beside its list). Poster sections (AI, experience, contact) take `spacing.section` vertical padding; bands and case heads take `spacing.band`.
+A full-bleed stack of sections, each its own ground, padded by one fluid gutter (`spacing.gutter`) on both sides. Inside, a 5:7 two-column grid with a fluid column gap (`spacing.column-gap`) is the recurring split: the work index (title beside list), every band (copy beside object, under a full-width name), the experience section (heading, note and time scale held beside the roles) and the contact section (heading beside its list). A case study's paper sections are a spec sheet instead: each section one row under a hairline inside the gutters, its name on the left and its content beside it at a reading measure; from 1100px the rows share the home page's three columns, the name in the first and the content across the other two. Poster sections (AI, experience, contact) take `spacing.section` vertical padding; bands and case heads take `spacing.band`.
 
 The hero is a frame, not a stack: top bar in the top corners, name and studio filling the middle, role and the primary button on one baseline in the bottom corners, all sized from one unit tied to the window's height. On arrival on a slow connection the top bar, the intro and a small picture of the studio (960 px, inlined in the page) come first; the name fades in (280ms) as soon as its face has loaded; the picture holds the studio's place until the room and the things standing in it have loaded, then the render (AVIF, WebP as the fallback) fades in over it (280ms) and sharpens it in place, in one piece. The layers hidden at rest load after that, and the phones' loops further down load as they come within a screen of the view, so the studio has the connection to itself. Opacity only: nothing moves (CLS 0).
 
@@ -199,7 +199,7 @@ The blog article is the reading form of the same split: from 900px a sticky full
 Breakpoints: 1100px (work index reflows; AI heading grid), 1000px (the blog's reports stack), 900px (article side panel), 760px (single column everywhere; bands stack title, object, copy; the top bar becomes a fixed ink bar that hides on scroll down). Coarse pointers get 44px minimum targets on every top-bar and inline link.
 
 ### Named Rules
-**The Beside Rule.** On wide screens, the thing being explained stays beside the reading: the case-study heading sticks at 24px, the experience heading at 24 to 48px, the article's phone sticks full height. Neither floats over the text.
+**The Beside Rule.** On wide screens, the thing being explained stays beside the reading: the experience heading and its time scale stick at 24 to 48px beside the roles, the article's phone sticks full height. Neither floats over the text.
 
 ## Elevation & Depth
 
@@ -235,6 +235,9 @@ Few, flat and nearly square: one per section, the way in.
 ### Lists and dividers
 - **Work index:** on ink; a hairline at 22% paper above and below each row; a 14px colour swatch and tabular number, the project name in the display face, its kind on the right.
 - **Steps grid** ("How this site was built"): short steps in one, two (from 900px) or three (from 1600px) columns; each a hairline at 22% ink, its title in the display face (1.625-2.25rem) and its text right under it, sized like the experience text.
+- **Practices grid** (the AI section): the five practices, then in the sixth place "How this site was built" as a title-sized display link with the repo line under it, so the grid comes out even: three columns from 1100px, two from 761px, one on phones. Compact, so the heading and all six fit in one laptop view: titles at 1.5rem, text at the case-study body size (1.0625rem/1.55) at 84% paper. Each item spans two subgrid rows, so the texts in a row start level and the titles sit together at the row's foot when one wraps.
+- **Named points** (a case study's decisions, Switchboard's lanes, how Marine Wobbles is put together): each name a short title in the sans at 600, as facts terms are set, over its text, in the spec sheet's content column.
+- **Time scale** (Experience): a row per role, its name in the sans at 0.9375rem and a bar per stretch worked (8px, 2px corners, 24% ink) on one scale from the first role to the month the site is built, a hairline with the year in the display face at each January. The role being read takes full ink on its bars and the gold line under its name; each row links to its role.
 - **Contact list:** on the closing ground, no rules between rows; the whole row is the link: a short label in the sans at 80% Light Ink in a 7.5rem column (Email, LinkedIn, GitHub, CV), then the address itself as a display link. Under 760px the label sits above the address. The footer line follows on the same ground, under one hairline at 25% Light Ink inside the gutter; on inner pages it holds the way on at its far end (the next case study, or back to the work), and the heading is a step smaller on the blog, at the size of its own title.
 - **Numbered lists** (chapters, steps, article contents, blog rules): a display-face numeral in a fixed first column (1.8-2.4rem), hairline borders at 18-22% ink.
 - **Facts and tables:** label column at 600, hairline rows, tabular figures.

@@ -331,6 +331,8 @@ export const experience = [
     company: "Freelance",
     role: "Web Developer",
     dates: "Nov 2026 – now",
+    // The same stretches by month, for the time scale; "now" is the month the site is built.
+    periods: [{ from: "2026-11", to: "now" }],
     points: [
       "Designed, built and launched the website of a clinical psychology practice in Cartagena on its own domain, and set up its DNS, HTTPS and hosting.",
       "Local SEO: a page per specialty titled for searches in Cartagena, structured data, canonical URLs and a sitemap.",
@@ -343,6 +345,11 @@ export const experience = [
     company: "Wandity",
     role: "Full Stack Developer",
     dates: "Jan – Feb 2024 and Sept 2024 – now",
+    // The same stretches by month, for the time scale; "now" is the month the site is built.
+    periods: [
+      { from: "2024-01", to: "2024-02" },
+      { from: "2024-09", to: "now" },
+    ],
     points: [
       "Led the web and mobile front ends in a two-developer team, replacing a client's legacy PHP system: a Next.js web store in 4 languages (API routes, SQLite and Drizzle, a monorepo with shared packages) for 5,072 products and 13,061 customer accounts.",
       "Cut a large category page's first load from 20 s to 0.6 s by streaming it in three phases with React 19 Suspense, and built customer-specific pricing across 550,000+ price rules.",
@@ -356,6 +363,8 @@ export const experience = [
     company: "Bidz Labs",
     role: "Front-end Architect, Web3",
     dates: "Mar – Sept 2024",
+    // The same stretches by month, for the time scale; "now" is the month the site is built.
+    periods: [{ from: "2024-03", to: "2024-09" }],
     points: [
       "Sole front-end engineer of a Web3 trading and betting app, alongside a backend and a smart-contract developer: chose the stack and built the front end from scratch from Figma designs, and contributed to the wallet flows (MetaMask, Wagmi, RainbowKit).",
       "Integrated Ethereum smart contracts behind a hook-based SDK; real-time multi-token data over WebSockets; sign-in with Ethereum and OAuth.",
@@ -368,6 +377,11 @@ export const experience = [
     company: "Aventu",
     role: "Front-end Developer, freelance",
     dates: "Sept – Oct 2023 and Feb – Mar 2024",
+    // The same stretches by month, for the time scale; "now" is the month the site is built.
+    periods: [
+      { from: "2023-09", to: "2023-10" },
+      { from: "2024-02", to: "2024-03" },
+    ],
     points: [
       "Built a fixed-price feature for a story-creation app that works with diagrams and audio, and was hired back for a second: UI and REST integrations with React Flow and Redux.",
       "Contributed to an audio editor: its UI and the integration of audio processing.",
@@ -379,6 +393,8 @@ export const experience = [
     company: "CaneLab Ltd.",
     role: "Front-end Developer",
     dates: "Aug 2022 – Dec 2023",
+    // The same stretches by month, for the time scale; "now" is the month the site is built.
+    periods: [{ from: "2022-08", to: "2023-12" }],
     points: [
       "Designed interfaces in Figma and built them as React and Next.js components, with REST integrations, at a consultancy making custom products for startups and small businesses.",
     ],
