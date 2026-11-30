@@ -114,7 +114,7 @@
 .lf-name-ghost { color: transparent; user-select: none; }
 /* Until both faces have loaded, text whose place depends on their exact letters waits unseen
    (fonts-wait.ts): the facts tucked into the name, and the blog's reading column and list. */
-html[data-fonts="wait"] :is(.lf-tag, .lf-p-read, .lf-bi) { visibility: hidden; }
+html[data-fonts="wait"] :is(.lf-tag, .lf-p-read, .lf-desk-cover) { visibility: hidden; }
 /* The name itself waits unseen for its face anyway (font-display: block); when it waited, it fades in
    (the facts in it with it), like the studio below it. */
 html[data-fonts] .lf-name { transition: opacity 280ms var(--ease); }
@@ -945,7 +945,6 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
   transition: text-underline-offset 220ms var(--ease);
 }
 .lf-p-end a:hover { text-underline-offset: 9px; }
-.lf-bi .lf-p-end { max-width: none; }
 
 /* The panel beside the text, and the phone in it, sized so phone and caption fit the window. */
 .lf-p-stage { display: none; }
@@ -1111,38 +1110,6 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 .lf-flow-step { font-family: var(--font-f-display), serif; font-size: 1.25rem; line-height: 1.15; }
 .lf-flow-note { margin-top: 8px; font-size: 0.875rem; line-height: 1.45; color: color-mix(in oklab, var(--ink) 72%, var(--paper)); }
 
-/* The blog's page: one row per article, its first screen in the phone on its project's colour. */
-.lf-bi { padding: clamp(20px, 3vw, 40px) var(--gutter) clamp(64px, 8vw, 112px); }
-.lf-bi h1 { font-size: clamp(3rem, 7vw, 6rem); line-height: 0.95; letter-spacing: -0.02em; }
-.lf-bi-list { display: grid; gap: clamp(28px, 3.5vw, 44px); margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
-.lf-bi-list > li {
-  display: grid;
-  grid-template-columns: minmax(0, 260px) minmax(0, calc(64 * var(--ch)));
-  gap: 20px clamp(28px, 3.5vw, 56px);
-  align-items: start;
-  padding-top: clamp(28px, 3.5vw, 44px);
-  border-top: 1px solid color-mix(in oklab, var(--ink) 25%, transparent);
-}
-.lf-bi-tile { display: grid; place-items: center; padding: 28px 0; overflow: hidden; background: var(--band); }
-.lf-bi-tile .lf-phone { display: block; width: 160px; transition: transform 320ms var(--ease); }
-.lf-bi-list > li:has(h2 a:hover) .lf-bi-tile .lf-phone, .lf-bi-tile:hover .lf-phone { transform: translateY(-4px); }
-.lf-bi-text h2 { font-size: clamp(1.6rem, 2.5vw, 2.15rem); line-height: 1.1; letter-spacing: -0.01em; }
-.lf-bi-text h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.lf-bi-text h2 a:hover { text-decoration-thickness: 2px; }
-.lf-bi-text .lf-p-byline { margin-top: 10px; }
-.lf-bi-summary { max-width: calc(56 * var(--ch)); margin-top: 10px; font-size: 1.0625rem; line-height: 1.5; }
-.lf-bi-rules { max-width: calc(56 * var(--ch)); margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); }
-.lf-bi-rules li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); align-items: baseline; padding: 6px 0; border-bottom: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); font-size: 0.9375rem; }
-.lf-bi-rules .lf-p-n { font-size: 1.0625rem; }
-
-/* Wide screens: the rules beside the summary, so a row uses the width. */
-@media (min-width: 1100px) {
-  .lf-bi-list > li { grid-template-columns: minmax(0, 300px) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
-  .lf-bi-tile { grid-row: 1 / -1; }
-  .lf-bi-text { display: contents; }
-  .lf-bi-text > :not(.lf-bi-rules) { grid-column: 2; }
-  .lf-bi-rules { grid-column: 3; grid-row: 1 / -1; align-self: start; margin-top: 6px; }
-}
 @media (max-width: 760px) {
   .lf-p-text { font-size: 1.0625rem; }
   .lf-p-toc { margin-top: 24px; }
@@ -1154,11 +1121,9 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
   .lf-flow li { padding: 0 0 22px 32px; }
   .lf-flow li::before { top: 8px; bottom: -8px; left: 7px; right: auto; width: 2px; height: auto; }
   .lf-flow li:last-child { padding-bottom: 0; }
-  .lf-bi-list > li { grid-template-columns: 1fr; }
-  .lf-bi-tile .lf-phone { width: 36vw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lf-p-screen, .lf-bi-tile .lf-phone, .lf-p-rules a { transition: none; }
+  .lf-p-screen, .lf-p-rules a { transition: none; }
 }
 
 /* ---------- Phones and narrow windows ---------- */
