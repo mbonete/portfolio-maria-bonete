@@ -26,15 +26,49 @@ export function Rules({ a, className }: { a: Article; className: string }) {
   );
 }
 
-// The close every inner page ends on: lacquer, with the display links.
+// The close, as the home page ends: on lacquer, "Contact" beside each way to reach her, a label and the
+// address itself (so an email can be copied without a mail app), then the footer line with the way back
+// to the work.
+const ext = { target: "_blank", rel: "noreferrer" } as const;
+
 export function Close() {
   return (
-    <nav className="lf-cs-end bo-close" aria-label="More">
-      <Link href="/#work">See the work</Link>
-      <a href={`mailto:${person.email}`}>Email me</a>
-      <a href={person.links.linkedin} target="_blank" rel="noreferrer">
-        Talk to me on LinkedIn
-      </a>
-    </nav>
+    <footer className="lf-close-block bo-close">
+      <section className="lf-contact bo-contact" aria-labelledby="close-h">
+        <h2 id="close-h">Contact</h2>
+        <ul className="lf-contact-list">
+          <li>
+            <a href={`mailto:${person.email}`}>
+              <span className="lf-contact-label">Email</span>
+              <span className="lf-contact-name">{person.email}</span>
+            </a>
+          </li>
+          <li>
+            <a href={person.links.linkedin} {...ext}>
+              <span className="lf-contact-label">LinkedIn</span>
+              <span className="lf-contact-name">in/maria-bonete</span>
+            </a>
+          </li>
+          <li>
+            <a href={person.links.github} {...ext}>
+              <span className="lf-contact-label">GitHub</span>
+              <span className="lf-contact-name">github.com/mbonete</span>
+            </a>
+          </li>
+          <li>
+            <a href={person.links.cv} {...ext}>
+              <span className="lf-contact-label">CV</span>
+              <span className="lf-contact-name">PDF</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <div className="lf-end bo-end">
+        <p>
+          <span>Maria Bonete · Madrid</span>
+          <Link href="/#work">See the work</Link>
+        </p>
+      </div>
+    </footer>
   );
 }
