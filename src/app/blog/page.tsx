@@ -6,7 +6,7 @@ import { ScreenImage } from "@/app/_components/Figure";
 import { share } from "@/share";
 
 const title = "Blog";
-const description = "Articles on how I handle problems in my projects, from Google Play purchases to pacing a game's difficulty.";
+const description = "Articles on how I handle problems, from a take-home test that was malware to pacing a game's difficulty.";
 
 export const metadata: Metadata = {
   title,
@@ -33,7 +33,7 @@ export default function BlogPage() {
                   <Link
                     href={`/blog/${a.slug}`}
                     className="lf-bi-tile"
-                    style={{ "--band": a.project.ground } as React.CSSProperties}
+                    style={{ "--band": a.cover.ground } as React.CSSProperties}
                     tabIndex={-1}
                     aria-hidden
                   >
@@ -52,8 +52,12 @@ export default function BlogPage() {
                     <time dateTime={a.date}>{formatDate(a.date)}</time>
                     <span aria-hidden> · </span>
                     {a.minutes} min read
-                    <span aria-hidden> · </span>
-                    {a.project.name}
+                    {a.project && (
+                      <>
+                        <span aria-hidden> · </span>
+                        {a.project.name}
+                      </>
+                    )}
                   </p>
                   <p className="lf-bi-summary">{a.summary}</p>
                   <ol className="lf-bi-rules" aria-label="The rules it covers">

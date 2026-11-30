@@ -112,8 +112,8 @@ export default function SwitchboardPage() {
           </div>
         </section>
 
-        <CaseEnd slug={s.slug} />
       </main>
+      <CaseEnd slug={s.slug} />
     </div>
   );
 }

@@ -1,0 +1,146 @@
+/* Temporary: the three options for the list of articles. Not for the live site. */
+
+/* ---------- Shared ---------- */
+
+.bo-lede { max-width: calc(34 * var(--ch)); margin-top: clamp(16px, 2vw, 24px); font-size: clamp(1.125rem, 0.95rem + 0.3vw, 1.375rem); line-height: 1.45; }
+.bo-summary { max-width: calc(56 * var(--ch)); margin-top: 12px; font-size: 1.0625rem; line-height: 1.5; }
+
+/* The rules: a display-face numeral in a fixed column, hairlines between, each row a link to its
+   section. The underline comes up on the rule's text on hover. */
+.bo-rules { max-width: calc(64 * var(--ch)); margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); }
+.bo-rules li { border-bottom: 1px solid color-mix(in oklab, var(--ink) 20%, transparent); }
+.bo-rules a { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: baseline; padding: 8px 0; font-size: 1rem; line-height: 1.35; }
+.bo-rules .lf-p-n { font-size: 1.1875rem; line-height: 1; }
+.bo-rule { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 200ms var(--ease); }
+.bo-rules a:hover .bo-rule { text-decoration-color: currentColor; }
+
+/* Titles: the display face, underlined at 1px, the underline moving off the letters on hover. */
+:is(.bo-a-list, .bo-b-list) h2 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 6px;
+  transition: text-underline-offset 220ms var(--ease), text-decoration-color 220ms var(--ease);
+}
+:is(.bo-a-list, .bo-b-list) h2 a:hover { text-underline-offset: 9px; text-decoration-color: currentColor; }
+
+.bo-close { margin-top: auto; }
+/* A step smaller than the home page's: the heading at the size of the page's own "Blog", less room above
+   and below. */
+.bo-close .lf-contact { padding: clamp(64px, 8vw, 120px) var(--gutter) clamp(56px, 6vw, 96px); }
+.bo-close .lf-contact h2 { font-size: clamp(3rem, 7vw, 6rem); }
+
+/* ---------- A: the heading beside the list ---------- */
+
+.bo-a {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(24px, 4vw, 72px);
+  padding: clamp(40px, 6vw, 96px) var(--gutter) clamp(72px, 9vw, 136px);
+}
+.bo-a-head { align-self: start; position: sticky; top: clamp(24px, 3vw, 48px); }
+.bo-a-head h1 { font-size: clamp(3rem, 7vw, 6rem); line-height: 0.92; letter-spacing: -0.02em; }
+.bo-a-list { margin: 0; padding: 0; list-style: none; }
+.bo-a-list > li { padding-block: clamp(32px, 4vw, 52px); }
+.bo-a-list > li:first-child { padding-top: clamp(8px, 1vw, 16px); }
+.bo-a-list > li + li { border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); }
+.bo-meta { display: flex; align-items: baseline; gap: 10px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: color-mix(in oklab, var(--ink) 74%, var(--paper)); }
+.bo-nw { white-space: nowrap; }
+.bo-swatch { flex: none; width: 12px; height: 12px; align-self: center; }
+.bo-a-list h2 { max-width: calc(22 * var(--ch-display)); margin-top: 12px; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.06; letter-spacing: -0.015em; }
+.bo-a-list .bo-summary { margin-top: 14px; font-size: 1.125rem; }
+.bo-a-list .bo-rules { margin-top: 22px; }
+
+@media (max-width: 760px) {
+  .bo-a { grid-template-columns: minmax(0, 1fr); }
+  .bo-a-head { position: static; }
+  .bo-a-list { margin-top: 36px; }
+  .bo-a-list > li:first-child { padding-top: 28px; border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); }
+  .bo-meta { font-size: 0.875rem; }
+}
+
+/* ---------- B: beside the phone ---------- */
+
+.bo-b-read { padding: 0 var(--gutter) clamp(72px, 9vw, 120px); }
+.bo-b-head { margin-top: clamp(28px, 4vw, 56px); }
+.bo-b-head h1 { font-size: clamp(3rem, 6vw, 5rem); line-height: 0.92; letter-spacing: -0.02em; }
+.bo-b-list { margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.bo-b-list > li { padding-block: clamp(28px, 3.5vw, 44px); border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); }
+.bo-b-list h2 { max-width: calc(22 * var(--ch-display)); font-size: clamp(1.75rem, 2.7vw, 2.4rem); line-height: 1.08; letter-spacing: -0.015em; }
+.bo-b-list .lf-p-byline { margin-top: 10px; }
+.bo-b-shot { margin: 0 calc(-1 * var(--gutter)) 24px; }
+.bo-b-list > li:has(.bo-b-shot) { border-top: 0; padding-top: 0; }
+.bo-b-stage { display: none; }
+
+@media (min-width: 900px) {
+  .bo-b-grid { display: grid; grid-template-columns: minmax(300px, 36%) minmax(0, 1fr); }
+  .bo-b-read { grid-column: 2; grid-row: 1; padding-inline: clamp(40px, 5vw, 96px) var(--gutter); }
+  .bo-b-stage {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    height: 100svh;
+    background: var(--band);
+    transition: background-color 240ms var(--ease);
+  }
+  .bo-b-shot { display: none; }
+  .bo-b-list > li:has(.bo-b-shot) { padding-top: clamp(28px, 3.5vw, 44px); border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); }
+}
+
+/* ---------- C: an index on ink ---------- */
+
+.bo-c { --band: var(--ink); background: var(--ink); color: var(--paper); }
+.bo-c .lf-cs-top { color: var(--paper); }
+.bo-c-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: clamp(24px, 4vw, 72px);
+  row-gap: 40px;
+  align-items: start;
+  padding: clamp(56px, 7vw, 104px) var(--gutter) clamp(72px, 9vw, 128px);
+}
+.bo-c h1 { font-size: clamp(3rem, 7vw, 6rem); line-height: 0.92; letter-spacing: -0.02em; }
+.bo-c .bo-lede { color: color-mix(in oklab, var(--paper) 84%, var(--ink)); }
+.bo-c-index { margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in oklab, var(--paper) 22%, transparent); }
+.bo-c-index li { border-bottom: 1px solid color-mix(in oklab, var(--paper) 22%, transparent); }
+.bo-c-index a {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  column-gap: 18px;
+  row-gap: 8px;
+  align-items: baseline;
+  padding: 22px 0 24px;
+}
+.bo-c-swatch { width: 14px; height: 14px; align-self: center; outline: 1px solid color-mix(in oklab, var(--paper) 18%, transparent); }
+.bo-c-name {
+  font-family: var(--font-f-display), serif;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms var(--ease);
+}
+.bo-c-index a:hover .bo-c-name { text-decoration-color: currentColor; }
+.bo-c-kind { font-size: 0.875rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: color-mix(in oklab, var(--paper) 76%, var(--ink)); }
+.bo-c-sum { grid-column: 2 / -1; max-width: calc(58 * var(--ch)); font-size: 1rem; line-height: 1.5; color: color-mix(in oklab, var(--paper) 80%, var(--ink)); }
+/* The close shares the ink: a hairline divides them. */
+.bo-c .bo-close { border-top: 1px solid color-mix(in oklab, var(--paper) 22%, transparent); margin-inline: var(--gutter); padding-inline: 0; }
+
+@media (max-width: 1100px) {
+  .bo-c-index a { grid-template-columns: 14px minmax(0, 1fr); }
+  .bo-c-swatch { grid-row: 1; }
+  .bo-c-kind { grid-column: 2; text-align: left; }
+}
+@media (max-width: 760px) {
+  .bo-c-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo-rule, :is(.bo-a-list, .bo-b-list) h2 a, .bo-b-stage, .bo-c-name { transition: none; }
+}
