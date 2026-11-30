@@ -15,9 +15,9 @@ const covers: Record<string, string> = { "#63bdea": "marine", "#17130f": "ink", 
 // Where each report lies and its turn in degrees. Wide screens: side by side, x and y in metres from the
 // middle of the desk (y up). Narrow: one above the other, nx from the middle and ty from the desk's top.
 const LAY = [
-  { x: -0.298, y: 0.042, r: -2.2, nx: -0.004, ty: 0.2, nr: -1.6 },
-  { x: -0.004, y: 0.026, r: 1.4, nx: 0.006, ty: 0.556, nr: 1.8 },
-  { x: 0.292, y: 0.038, r: -1.1, nx: -0.002, ty: 0.912, nr: -1.2 },
+  { x: -0.298, y: 0.042, r: -2.2, nx: -0.004, ty: 0.19, nr: -1.6 },
+  { x: -0.004, y: 0.026, r: 1.4, nx: 0.006, ty: 0.53, nr: 1.8 },
+  { x: 0.292, y: 0.038, r: -1.1, nx: -0.002, ty: 0.87, nr: -1.2 },
 ];
 
 export default function OptionDesk() {

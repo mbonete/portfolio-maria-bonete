@@ -92,12 +92,13 @@
 }
 
 /* Narrow: the reports one above the other, the phone below them. Placed from the desk's top edge (metres
-   to each centre, --ty), so the first report always starts 5 cm into the desk and nothing is cut. */
+   to each centre, --ty), so the first report always starts 4 cm into the desk and nothing is cut. The band
+   stays within the 1.2 m of desk the render covers. */
 @media (max-width: 1000px) {
-  .bo-d-desk { --ppm: clamp(1300px, 340vw, 1500px); height: calc(var(--ppm) * 1.26); }
+  .bo-d-desk { --ppm: clamp(1300px, 340vw, 1500px); height: calc(var(--ppm) * 1.17); }
   .bo-d-report { left: calc(50% + var(--nx) * var(--ppm)); top: calc(var(--ty) * var(--ppm)); transform: translate(-50%, -50%) rotate(calc(var(--nr) * 1deg)); }
   .bo-d-leaves { --lx: 0.02; --ly: -0.1; }
-  .bo-d-phone { left: calc(50% + 0.05 * var(--ppm)); top: calc(1.156 * var(--ppm)); transform: translate(-50%, -50%) rotate(-74deg); }
+  .bo-d-phone { left: calc(50% + 0.05 * var(--ppm)); top: calc(1.075 * var(--ppm)); transform: translate(-50%, -50%) rotate(-74deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
