@@ -139,13 +139,13 @@ A warm ink-on-cream base with whole fields of saturated colour, one per section,
 - **Azurite** (`azurite`): the hero's ground, under a fractal-noise grain on the ground only. The blue the Rinpa painters laid beside gold leaf. Its measured edge tone under grain (#5c76cc) is used only to match the overscroll band.
 
 ### Secondary
-- **Lacquer** (`ink` as `--close`, with Light Ink text): the closing ground, the black lacquer of the screen's frame. Holds the home page's contact and footer line as one block, and the end links of every case study and of "How this site was built". The blog list and articles end on paper instead.
+- **Lacquer** (`ink` as `--close`, with Light Ink text): the closing ground, the black lacquer of the screen's frame. Holds the contact and the footer line as one block at the end of the home page, every case study, "How this site was built" and the blog list. Articles end on paper instead.
 
 ### Tertiary
 - **Screen Gold** (`gold`): the gold of the screen's fittings. Used only as a line: the bottom border of the fixed narrow top bar, and the 2px inset underline on the current rule in an article's contents.
 
 ### Project grounds
-Each project owns one flat ground, used for its home band, its case-study head and top bar, and any article or blog tile about it. `data-tone="dark"` grounds switch the section ink to Light Ink.
+Each project owns one flat ground, used for its home band, its case-study head and top bar, and any article about it (its side panel and its report on the blog's desk). An article can take a cover colour of its own instead, so two articles about one project don't repeat its colour: coral (#f98f99, light tone, the game's own pink) for the Google Play purchases article, and ink for the take-home test article, which belongs to no project. `data-tone="dark"` grounds switch the section ink to Light Ink.
 - **Marine Blue** (`band-marine`, light tone): Marine Wobbles.
 - **Terracotta** (`band-terracotta`, dark tone): Quote & Nod.
 - **Forest** (`band-forest`, dark tone): Doorplate.
@@ -194,16 +194,16 @@ The hero is a frame, not a stack: top bar in the top corners, name and studio fi
 
 **Fonts and measures.** Hina Mincho is self-hosted as its Latin slice only. Until the faces arrive, Times and Arial stand in, sized to the same widths; the name waits unseen for its own face (font-display: block) and fades in when it waited, and the facts tucked into it and the blog's reading column wait too (fonts-wait.ts), so nothing moves when the faces arrive. Measures are written in characters as `calc(N * var(--ch))` (0.666em, Instrument Sans) or `var(--ch-display)` (0.5em, Hina Mincho), never in `ch`, which would measure the stand-in until the face arrives.
 
-The blog article is the reading form of the same split: from 900px a sticky full-height panel of the project's ground at 36% holds the phone (at most 300px wide) beside a reading column on paper; below 900px each rule's screen sits inline in a band of the project's colour that crops the phone. The blog list is one row per article: a tile of the project's ground with the phone, then title, byline, summary and the numbered rules, which move into a third column from 1100px.
+The blog article is the reading form of the same split: from 900px a sticky full-height panel of the project's ground at 36% holds the phone (at most 300px wide) beside a reading column on paper; below 900px each rule's screen sits inline in a band of the project's colour that crops the phone. The blog list is the studio's oak desk seen from above, rendered in Blender (tools/studio/blog_desk.py): each article is a bound report in its cover colour, its title, rules and byline printed onto the card in HTML (multiplied into light covers, screened into dark ones), with the newest article's game on a phone beside them and the monstera's shadow swaying across the desk. Everything on the desk is placed in metres at a pixels-per-metre unit, so it keeps its real proportions at every width; pointing at a report lifts it and moves its shadow. Wide screens lay the reports side by side; under 1000px they lie one above the other with the phone below.
 
-Breakpoints: 1100px (work index and blog rows reflow; AI heading grid), 900px (article side panel), 760px (single column everywhere; bands stack title, object, copy; the top bar becomes a fixed ink bar that hides on scroll down). Coarse pointers get 44px minimum targets on every top-bar and inline link.
+Breakpoints: 1100px (work index reflows; AI heading grid), 1000px (the blog's reports stack), 900px (article side panel), 760px (single column everywhere; bands stack title, object, copy; the top bar becomes a fixed ink bar that hides on scroll down). Coarse pointers get 44px minimum targets on every top-bar and inline link.
 
 ### Named Rules
 **The Beside Rule.** On wide screens, the thing being explained stays beside the reading: the case-study heading sticks at 24px, the experience heading at 24 to 48px, the article's phone sticks full height. Neither floats over the text.
 
 ## Elevation & Depth
 
-Grounds are flat; depth belongs to the objects placed on them. The phone frame, the browser window, the case-study video and the play disc carry soft, two-layer drop shadows that read as a real object resting on the ground; the hero's folding screen carries its own rendered shadow. Grain is applied to the hero's ground only, never to the object.
+Grounds are flat; depth belongs to the objects placed on them. The blog's desk is the one rendered ground, a surface the reports, the phone and the leaves cast the sun's shadows on. The phone frame, the browser window, the case-study video and the play disc carry soft, two-layer drop shadows that read as a real object resting on the ground; the hero's folding screen carries its own rendered shadow. Grain is applied to the hero's ground only, never to the object.
 
 ### Shadow Vocabulary
 - **Handset** (`box-shadow: 0 28px 40px -14px rgb(0 0 0 / 0.42), 0 8px 14px -6px rgb(0 0 0 / 0.28)`): cast by the phone body's outline.
@@ -235,7 +235,7 @@ Few, flat and nearly square: one per section, the way in.
 ### Lists and dividers
 - **Work index:** on ink; a hairline at 22% paper above and below each row; a 14px colour swatch and tabular number, the project name in the display face, its kind on the right.
 - **Steps grid** ("How this site was built"): short steps in one, two (from 900px) or three (from 1600px) columns; each a hairline at 22% ink, its title in the display face (1.625-2.25rem) and its text right under it, sized like the experience text.
-- **Contact list:** on the closing ground, no rules between rows; the whole row is the link: a short label in the sans at 80% Light Ink in a 7.5rem column (Email, LinkedIn, GitHub, CV), then the address itself as a display link. Under 760px the label sits above the address. The footer line follows on the same ground, under one hairline at 25% Light Ink inside the gutter.
+- **Contact list:** on the closing ground, no rules between rows; the whole row is the link: a short label in the sans at 80% Light Ink in a 7.5rem column (Email, LinkedIn, GitHub, CV), then the address itself as a display link. Under 760px the label sits above the address. The footer line follows on the same ground, under one hairline at 25% Light Ink inside the gutter; on inner pages it holds the way on at its far end (the next case study, or back to the work), and the heading is a step smaller on the blog, at the size of its own title.
 - **Numbered lists** (chapters, steps, article contents, blog rules): a display-face numeral in a fixed first column (1.8-2.4rem), hairline borders at 18-22% ink.
 - **Facts and tables:** label column at 600, hairline rows, tabular figures.
 - **Bulleted lists:** an en dash marker.
@@ -243,7 +243,7 @@ Few, flat and nearly square: one per section, the way in.
 ### Navigation
 - **Top bar:** label size, in the section's ink, links spread to the corners. Inner pages: a back link on the left, the site name or page kind on the right.
 - **Narrow fixed bar:** past the hero on phones, the bar fixes to the top in ink with a gold bottom line (the screen's black lacquer frame and gold fittings), hides until a scroll up or focus, and eases back into the hero (300ms).
-- **End links:** every case study and "How this site was built" close with a band of display links on the closing ground (next, CV, email, LinkedIn); the blog list and articles end with display links on paper under a hairline.
+- **End links:** every case study, "How this site was built" and the blog list close with the contact on the closing ground, the way on in its footer line; articles end with display links on paper under a hairline.
 
 ### Phone and browser frames (signature)
 The real product, never a mock: screenshots or a silent loop in the rendered phone frame, or the site in a neutral browser window (three neutral dots, centred URL, warm off-white chrome) with the phone standing at its right corner. On bands, phones stand in a staggered row of three, the lead one larger. While a demo plays, the phone steps down out of the way (520ms).
