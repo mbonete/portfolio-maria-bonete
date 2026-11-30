@@ -4,10 +4,24 @@ import path from "node:path";
 // The blog's articles, newest first. Each one's text is a Markdown file in src/articles, written in a
 // small subset: one "# " title, "## " sections, paragraphs, "- " lists, [links](url), **bold**, `code`
 // and figures, ![alt](src "caption") on a line of their own. A src of "figure:<name>" is a chart or
-// diagram drawn by the site (see Figure.tsx). A figure from /blog/screens/ is a game screen: it becomes
-// its section's screen, shown in the phone beside the text. The title and sections come from the file;
-// the date and summary live here.
-const index = [
+// diagram drawn by the site (see Figure.tsx). A figure from /blog/screens/ is a game screen and one of
+// "code:<name>" a code screen (src/articles/code-screens.ts): the first in a section becomes its screen,
+// shown beside the text in the phone or in an editor window. The title and
+// sections come from the file; the date and summary live here, and the project the article is about, if
+// it is about one (an article about no project names its own cover colour).
+type Cover = { ground: string; tone: "light" | "dark" };
+// An article names its project, its own cover colour, or both: a cover colour of its own keeps two
+// articles about one project from repeating that project's colour.
+type Entry = { slug: string; date: string; summary: string; project?: keyof typeof projects; cover?: Cover };
+
+const index: Entry[] = [
+  {
+    slug: "malware-take-home",
+    date: "2026-11-30",
+    summary:
+      "A recruiter's one-hour take-home test carried a malware chain, likely North Korean. What gave it away before anything ran.",
+    cover: { ground: "#17130f", tone: "dark" },
+  },
   {
     slug: "marine-wobbles-difficulty",
     date: "2026-11-20",
@@ -19,14 +33,17 @@ const index = [
     date: "2026-11-20",
     summary: "The five rules Marine Wobbles follows so a Google Play purchase is never lost or granted twice, with no server.",
     project: "marine-wobbles",
+    // The coral of the game's own pink, sampled from its coin screens; the difficulty article keeps the
+    // project's blue.
+    cover: { ground: "#f98f99", tone: "light" },
   },
-] as const;
+];
 
 // The project an article is about: its name, its case study, and its colour from the home page, which
 // the article's head carries.
 const projects = {
   "marine-wobbles": { name: "Marine Wobbles", href: "/work/marine-wobbles", ground: "#63bdea", tone: "light" },
-} as const;
+} as const satisfies Record<string, { name: string; href: string } & Cover>;
 
 export type Inline =
   | { kind: "text"; text: string }
@@ -51,9 +68,11 @@ export type Article = {
   date: string;
   summary: string;
   title: string;
-  project: (typeof projects)[keyof typeof projects];
+  project?: (typeof projects)[keyof typeof projects];
+  cover: Cover; // the project's colour, or the article's own
   minutes: number; // reading time, at 220 words a minute
-  lead?: Figure; // the first screen, for the head on phones and the list of articles
+  lead?: Figure; // the first game screen, for the list of articles
+  device: "phone" | "window"; // what the screens beside the text are shown in: a phone, or a code window
   intro: Block[];
   sections: Section[];
 };
@@ -66,12 +85,19 @@ export function getArticle(slug: string): Article | undefined {
   const source = readFileSync(path.join(process.cwd(), "src/articles", `${slug}.md`), "utf8");
   const { title, intro, sections } = parse(source);
   const words = source.replace(/\]\([^)]*\)/g, "]").split(/\s+/).filter(Boolean).length;
+  const project = entry.project ? projects[entry.project] : undefined;
+  const cover = entry.cover ?? (project && { ground: project.ground, tone: project.tone });
+  if (!cover) throw new Error(`${slug} needs a project or a cover colour.`);
   return {
-    ...entry,
-    project: projects[entry.project],
+    slug: entry.slug,
+    date: entry.date,
+    summary: entry.summary,
+    project,
+    cover,
     minutes: Math.max(1, Math.round(words / 220)),
     title,
-    lead: sections.find((s) => s.screen)?.screen,
+    lead: sections.find((s) => s.screen?.src.startsWith("/"))?.screen,
+    device: sections.some((s) => s.screen?.src.startsWith("code:")) ? "window" : "phone",
     intro,
     sections,
   };
@@ -98,7 +124,8 @@ function parse(source: string) {
     const blocks = sections.length ? sections[sections.length - 1].blocks : intro;
     const figure = run.length === 1 ? run[0].match(/^!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)$/) : null;
     const section = sections[sections.length - 1];
-    if (figure && figure[2].startsWith("/blog/screens/") && section && !section.screen) {
+    const isScreen = figure && (figure[2].startsWith("/blog/screens/") || figure[2].startsWith("code:"));
+    if (figure && isScreen && section && !section.screen) {
       section.screen = { kind: "figure", alt: figure[1], src: figure[2], caption: figure[3] };
     } else {
       blocks.push(

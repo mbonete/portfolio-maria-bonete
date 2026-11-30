@@ -17,12 +17,14 @@ export default function ArticleStage({
   sections,
   captions,
   rules,
+  device = "phone",
   children,
 }: {
   sections: { id: string; screen: number }[];
   captions: string[];
   rules: { id: string; number: string; title: string }[];
-  children: React.ReactNode[]; // one image per screen, in order
+  device?: "phone" | "window"; // a game's screens in the phone, or code in an editor window
+  children: React.ReactNode[]; // one screen per entry, in order
 }) {
   const [current, setCurrent] = useState(0);
 
@@ -80,17 +82,20 @@ export default function ArticleStage({
   }, [current, sections]);
 
   const shown = sections[current]?.screen ?? 0;
+  const screens = children.map((screen, i) => (
+    <div key={i} className="lf-p-screen" data-on={i === shown || undefined} aria-hidden={i !== shown}>
+      {screen}
+    </div>
+  ));
   return (
-    <div className="lf-p-stage-in">
-      <div className="lf-phone">
-        <div className="lf-phone-screen lf-p-screens">
-          {children.map((image, i) => (
-            <div key={i} className="lf-p-screen" data-on={i === shown || undefined} aria-hidden={i !== shown}>
-              {image}
-            </div>
-          ))}
+    <div className="lf-p-stage-in" data-device={device}>
+      {device === "window" ? (
+        <div className="lf-p-window">{screens}</div>
+      ) : (
+        <div className="lf-phone">
+          <div className="lf-phone-screen lf-p-screens">{screens}</div>
         </div>
-      </div>
+      )}
       <p className="lf-p-caption" aria-live="polite">
         {captions[shown]}
       </p>

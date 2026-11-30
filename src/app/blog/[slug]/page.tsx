@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { formatDate, getArticle, slugs, type Figure } from "@/blog";
 import { person } from "@/content";
 import ArticleStage from "@/app/_components/ArticleStage";
+import CodeWindow from "@/app/_components/CodeWindow";
 import { ScreenImage } from "@/app/_components/Figure";
 import Prose from "@/app/_components/Prose";
 import { share } from "@/share";
@@ -22,13 +23,22 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: a.title,
     description: a.summary,
-    ...share({ title: a.title, description: a.summary, path: `/blog/${a.slug}`, image: "marine-wobbles" }),
+    ...share({ title: a.title, description: a.summary, path: `/blog/${a.slug}`, image: a.project ? "marine-wobbles" : "site" }),
   };
 }
 
 // A rule's screen for phones: the top of the phone rising from a band of the project's colour, where
-// the game shows its message, with the caption under the band.
+// the game shows its message, with the caption under the band. A code screen shows its whole window.
 function Shot({ figure, eager }: { figure: Figure; eager?: boolean }) {
+  if (figure.src.startsWith("code:"))
+    return (
+      <figure className="lf-p-shot" data-device="window">
+        <div className="lf-p-shot-band">
+          <CodeWindow name={figure.src.slice(5)} />
+        </div>
+        {figure.caption && <figcaption>{figure.caption}</figcaption>}
+      </figure>
+    );
   return (
     <figure className="lf-p-shot">
       <div className="lf-p-shot-band">
@@ -55,7 +65,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   });
 
   return (
-    <div className="lf lf-p flex-1" data-tone={a.project.tone} style={{ "--band": a.project.ground } as React.CSSProperties}>
+    <div className="lf lf-p flex-1" data-tone={a.cover.tone} style={{ "--band": a.cover.ground } as React.CSSProperties}>
       <main className="lf-p-grid">
         <div className="lf-p-read">
           <header className="lf-p-top">
@@ -70,8 +80,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 <time dateTime={a.date}>{formatDate(a.date)}</time>
                 <span aria-hidden> · </span>
                 {a.minutes} min read
-                <span aria-hidden> · </span>
-                <Link href={a.project.href}>{a.project.name}</Link>
+                {a.project && (
+                  <>
+                    <span aria-hidden> · </span>
+                    <Link href={a.project.href}>{a.project.name}</Link>
+                  </>
+                )}
               </p>
               <Prose blocks={a.intro} className="lf-p-intro" />
             </header>
@@ -111,21 +125,26 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
           <nav className="lf-p-end" aria-label="More">
             <Link href="/blog">All articles</Link>
-            <Link href={a.project.href}>The {a.project.name} case study</Link>
+            {a.project && <Link href={a.project.href}>The {a.project.name} case study</Link>}
             <a href={`mailto:${person.email}`}>Email me</a>
           </nav>
         </div>
 
         {screens.length > 0 && (
-          <aside className="lf-p-stage" aria-label="Screens from the game">
+          <aside className="lf-p-stage" aria-label={a.device === "window" ? "The code, step by step" : "Screens from the game"}>
             <ArticleStage
               sections={stageSections}
               captions={screens.map((f) => f.caption ?? "")}
               rules={a.sections.flatMap((s) => (s.number ? [{ id: s.id, number: s.number, title: s.title }] : []))}
+              device={a.device}
             >
-              {screens.map((f, i) => (
-                <ScreenImage key={f.src} figure={f} sizes="(max-width: 899px) 1px, 320px" priority={i === 0} eager />
-              ))}
+              {screens.map((f, i) =>
+                f.src.startsWith("code:") ? (
+                  <CodeWindow key={f.src} name={f.src.slice(5)} />
+                ) : (
+                  <ScreenImage key={f.src} figure={f} sizes="(max-width: 899px) 1px, 320px" priority={i === 0} eager />
+                ),
+              )}
             </ArticleStage>
           </aside>
         )}
