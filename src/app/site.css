@@ -610,6 +610,11 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 .lf-exp-list ul { display: grid; gap: 0.6em; margin: 1.1em 0 0; padding: 0 0 0 1.1em; }
 .lf-exp-list ul li { padding-left: 2px; }
 .lf-exp-list ul li::marker { content: "\2013  "; }
+/* A role whose work is live links to it, under its points. */
+.lf-exp-link { margin-top: 1.1em; }
+.lf-exp-link a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-underline-offset 200ms var(--ease); }
+.lf-exp-link a:hover { text-underline-offset: 6px; }
+.lf-exp-link + .lf-exp-stack { margin-top: 0.5em; }
 .lf-exp-stack { margin-top: 1.1em; font-size: var(--exp-label); line-height: 1.55; color: color-mix(in oklab, var(--ink) 72%, var(--paper)); }
 .lf-exp-stack span { white-space: nowrap; }
 

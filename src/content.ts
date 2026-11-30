@@ -324,15 +324,29 @@ export const aiPractices: { title: string; text: string; example?: string; link?
   },
 ];
 
+// Every point here is on the CV (public/cv.pdf); when the CV changes, this follows it.
 export const experience = [
+  {
+    id: "freelance",
+    company: "Freelance",
+    role: "Web Developer",
+    dates: "Nov 2026 – now",
+    points: [
+      "Designed, built and launched the website of a clinical psychology practice in Cartagena on its own domain, and set up its DNS, HTTPS and hosting.",
+      "Local SEO: a page per specialty titled for searches in Cartagena, structured data, canonical URLs and a sitemap.",
+    ],
+    link: { label: "victoriasalmeron.es", href: "https://www.victoriasalmeron.es" },
+    stack: "Next.js (static export) · TypeScript · Tailwind CSS",
+  },
   {
     id: "wandity",
     company: "Wandity",
     role: "Full Stack Developer",
-    dates: "Sept 2024 – now",
+    dates: "Jan – Feb 2024 and Sept 2024 – now",
     points: [
-      "Led architecture, design and front end for an e-commerce platform's web and mobile apps, including a greenfield Next.js app on a monorepo with shared packages, SQLite and Drizzle.",
-      "Built an offline-first React Native (Expo) app for sales teams: orders created offline and synced later, SQLite storage, image caching, tuned for large catalogues on low-end devices.",
+      "Led the web and mobile front ends in a two-developer team, replacing a client's legacy PHP system: a Next.js web store in 4 languages (API routes, SQLite and Drizzle, a monorepo with shared packages) for 5,072 products and 13,061 customer accounts.",
+      "Cut a large category page's first load from 20 s to 0.6 s by streaming it in three phases with React 19 Suspense, and built customer-specific pricing across 550,000+ price rules.",
+      "Built most of the offline-first React Native (Expo) app used by the client's 47 salespeople, where orders are created offline and sync later. A benchmarked performance pass cut product-card re-renders by 93% (2,070 → 150) and category load time by 57% (1.6 s → 0.7 s).",
       "Owned the UI of a startup's events app: React Native with a tRPC backend on Cloudflare Workers (Hono, D1), schema and migrations, and dev, staging and production deploys.",
     ],
     stack: "Next.js · React Native · TypeScript · tRPC · Drizzle · SQLite · React Query · Zod · Sentry",
@@ -343,7 +357,7 @@ export const experience = [
     role: "Front-end Architect, Web3",
     dates: "Mar – Sept 2024",
     points: [
-      "Designed and built the front end of a Web3 trading and betting app with social features, including wallet flows.",
+      "Sole front-end engineer of a Web3 trading and betting app, alongside a backend and a smart-contract developer: chose the stack and built the front end from scratch from Figma designs, and contributed to the wallet flows (MetaMask, Wagmi, RainbowKit).",
       "Integrated Ethereum smart contracts behind a hook-based SDK; real-time multi-token data over WebSockets; sign-in with Ethereum and OAuth.",
       "Built trade creation, infinite feeds and trade modals, and wrote the internal architecture documentation.",
     ],
@@ -353,9 +367,10 @@ export const experience = [
     id: "aventu",
     company: "Aventu",
     role: "Front-end Developer, freelance",
-    dates: "Sept 2023 – Mar 2024",
+    dates: "Sept – Oct 2023 and Feb – Mar 2024",
     points: [
-      "Delivered two fixed-price features for a story-creation app and was hired back for the second: a diagram-based story builder and an audio editor.",
+      "Built a fixed-price feature for a story-creation app that works with diagrams and audio, and was hired back for a second: UI and REST integrations with React Flow and Redux.",
+      "Contributed to an audio editor: its UI and the integration of audio processing.",
     ],
     stack: "React · TypeScript · React Flow · Redux Toolkit · RTK Query",
   },
@@ -365,7 +380,7 @@ export const experience = [
     role: "Front-end Developer",
     dates: "Aug 2022 – Dec 2023",
     points: [
-      "Built interfaces for a consultancy making custom products for startups and small businesses, from Figma designs to components, with REST integrations.",
+      "Designed interfaces in Figma and built them as React and Next.js components, with REST integrations, at a consultancy making custom products for startups and small businesses.",
     ],
     stack: "React · Next.js · TypeScript · styled-components · Figma",
   },

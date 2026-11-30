@@ -403,6 +403,13 @@ export default function LabF() {
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
+                {x.link && (
+                  <p className="lf-exp-link">
+                    <a href={x.link.href} {...ext}>
+                      {x.link.label}
+                    </a>
+                  </p>
+                )}
                 {/* Each name keeps its dot, so a wrapped line never starts with one. */}
                 <p className="lf-exp-stack">
                   {x.stack.split(" · ").map((s, i, all) => (
