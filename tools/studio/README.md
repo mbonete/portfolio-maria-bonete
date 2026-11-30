@@ -24,8 +24,8 @@ and the keyboard LEDs' extra light, each answering a click with a CC0 sound.
    `KEYS_K=20 ./encode-layers.sh` writes their web sizes, the hit map (`hit.png`) and
    `src/app/_components/studio-layers.ts` (where each layer sits).
    Then `./avif.sh` writes AVIF copies of the room and the four cut-outs (what the studio waits for
-   before it appears), and `./preview.sh` writes `src/app/_components/studio-preview.ts`, the blurred
-   48 px studio the page shows in its place until the render has loaded.
+   before it appears), and `./preview.sh` writes `src/app/_components/studio-preview.ts`, a 640 px
+   picture of the studio (about 10 KB) the page shows in its place until the render has loaded.
 7. The sounds: `./sounds.sh NAME SOURCE START SECONDS [PEAK_DB]` for each (sources in `ASSETS.md`) writes
    `public/studio/NAME.mp3`.
 
@@ -38,5 +38,5 @@ and the keyboard LEDs' extra light, each answering a click with a CC0 sound.
 - `layers.py`, `encode-layers.sh`: the hero's stack of renders (the room, the conga, the maracas, the
   keyboard's light) and its encoding; `src/app/_components/StudioScene.tsx` plays them.
 - `avif.sh`: AVIF copies of the room and the cut-outs, about 40% of the WebP's bytes.
-- `preview.sh`: the studio at rest, tiny and blurred, inlined in the page while the render loads.
+- `preview.sh`: the studio at rest as a small picture, inlined in the page while the render loads.
 - `sounds.sh`: trims and levels a recording into one of the hero's sounds.

@@ -1,7 +1,7 @@
 // Inlined in the page right after the hero, so it runs as the HTML is read, before React loads.
 //
 // The studio waits unseen until the room and the things standing in it (the images marked data-part)
-// have loaded and decoded, then appears in one piece (site.css fades it in over its blurred preview). A
+// have loaded and decoded, then appears in one piece (site.css fades it in over a small picture of it). A
 // slow connection never shows the room drawn halfway or a capybara floating over a floor that hasn't
 // arrived. After 6 s it shows whatever is there.
 //
