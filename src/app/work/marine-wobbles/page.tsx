@@ -302,8 +302,8 @@ export default function MarineWobblesCaseStudy() {
           </div>
         </section>
 
-        <CaseEnd slug="marine-wobbles" />
       </main>
+      <CaseEnd slug="marine-wobbles" />
     </div>
   );
 }

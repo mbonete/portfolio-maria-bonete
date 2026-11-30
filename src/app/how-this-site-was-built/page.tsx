@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { person } from "@/content";
+import Close from "@/app/_components/Close";
 import { share } from "@/share";
 
 const title = "How this site was built";
@@ -12,8 +12,6 @@ export const metadata: Metadata = {
   description,
   ...share({ title, description, path: "/how-this-site-was-built", image: "site" }),
 };
-
-const ext = { target: "_blank", rel: "noreferrer" } as const;
 
 // Every step here is on the record: the decision log in docs/revamp, the code, and the commits.
 const steps = [
@@ -70,15 +68,8 @@ export default function BuiltPage() {
             </section>
           ))}
         </div>
-
-        <nav className="lf-cs-end" aria-label="More">
-          <Link href="/#work">See the work</Link>
-          <a href={`mailto:${person.email}`}>Email me</a>
-          <a href={person.links.linkedin} {...ext}>
-            Talk to me on LinkedIn
-          </a>
-        </nav>
       </main>
+      <Close onward={{ href: "/#work", label: "See the work" }} />
     </div>
   );
 }

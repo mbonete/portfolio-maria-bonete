@@ -25,13 +25,10 @@
 :is(.bo-a-list, .bo-b-list) h2 a:hover { text-underline-offset: 9px; text-decoration-color: currentColor; }
 
 .bo-close { margin-top: auto; }
-/* The home page's contact, a step smaller for an inner page: the heading at the size of the page's own
-   "Blog", less room above and below. */
-.bo-contact { padding: clamp(64px, 8vw, 120px) var(--gutter) clamp(56px, 6vw, 96px); }
-.bo-contact h2 { font-size: clamp(3rem, 7vw, 6rem); }
-.bo-end p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-.bo-end a { color: var(--close-fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.bo-end a:hover { text-underline-offset: 6px; }
+/* A step smaller than the home page's: the heading at the size of the page's own "Blog", less room above
+   and below. */
+.bo-close .lf-contact { padding: clamp(64px, 8vw, 120px) var(--gutter) clamp(56px, 6vw, 96px); }
+.bo-close .lf-contact h2 { font-size: clamp(3rem, 7vw, 6rem); }
 
 /* ---------- A: the heading beside the list ---------- */
 

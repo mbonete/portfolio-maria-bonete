@@ -116,8 +116,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </section>
 
-        <CaseEnd slug={c.slug} />
       </main>
+      <CaseEnd slug={c.slug} />
     </div>
   );
 }

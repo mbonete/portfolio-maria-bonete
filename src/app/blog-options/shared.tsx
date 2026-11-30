@@ -1,6 +1,5 @@
-import Link from "next/link";
+import SiteClose from "@/app/_components/Close";
 import type { Article } from "@/blog";
-import { person } from "@/content";
 import "./options.css";
 
 // Temporary: three options for the list of articles, compared on localhost. Not for the live site.
@@ -26,49 +25,8 @@ export function Rules({ a, className }: { a: Article; className: string }) {
   );
 }
 
-// The close, as the home page ends: on lacquer, "Contact" beside each way to reach her, a label and the
-// address itself (so an email can be copied without a mail app), then the footer line with the way back
-// to the work.
-const ext = { target: "_blank", rel: "noreferrer" } as const;
-
+// The close every inner page ends on (src/app/_components/Close.tsx), a step smaller here: the heading at
+// the size of the page's own "Blog".
 export function Close() {
-  return (
-    <footer className="lf-close-block bo-close">
-      <section className="lf-contact bo-contact" aria-labelledby="close-h">
-        <h2 id="close-h">Contact</h2>
-        <ul className="lf-contact-list">
-          <li>
-            <a href={`mailto:${person.email}`}>
-              <span className="lf-contact-label">Email</span>
-              <span className="lf-contact-name">{person.email}</span>
-            </a>
-          </li>
-          <li>
-            <a href={person.links.linkedin} {...ext}>
-              <span className="lf-contact-label">LinkedIn</span>
-              <span className="lf-contact-name">in/maria-bonete</span>
-            </a>
-          </li>
-          <li>
-            <a href={person.links.github} {...ext}>
-              <span className="lf-contact-label">GitHub</span>
-              <span className="lf-contact-name">github.com/mbonete</span>
-            </a>
-          </li>
-          <li>
-            <a href={person.links.cv} {...ext}>
-              <span className="lf-contact-label">CV</span>
-              <span className="lf-contact-name">PDF</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <div className="lf-end bo-end">
-        <p>
-          <span>Maria Bonete · Madrid</span>
-          <Link href="/#work">See the work</Link>
-        </p>
-      </div>
-    </footer>
-  );
+  return <SiteClose className="bo-close" onward={{ href: "/#work", label: "See the work" }} />;
 }
