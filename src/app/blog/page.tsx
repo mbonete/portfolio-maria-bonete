@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate, getArticles } from "@/blog";
-import { person } from "@/content";
 import { ScreenImage } from "@/app/_components/Figure";
+import Close from "@/app/_components/Close";
 import { share } from "@/share";
+import "./blog.css";
 
 const title = "Blog";
 const description = "Articles on how I handle problems, from a take-home test that was malware to pacing a game's difficulty.";
@@ -14,76 +15,110 @@ export const metadata: Metadata = {
   ...share({ title, description, path: "/blog", image: "site" }),
 };
 
-// One row per article, newest first: its first game screen in the phone on its project's colour, then
-// the title, date and reading time, the summary and the rules it covers.
+// The articles as bound reports lying on the studio's desk, seen from above, with the game on a phone
+// beside them and the monstera's shadow across the desk. The desk, each report and its shadow, and the
+// leaves' shadow are renders (tools/studio/blog_desk.py); the covers' text is HTML, printed onto the card
+// with a blend, so a new article needs no new render, only a new cover colour does.
+
+// Each cover card's render, by its colour.
+const covers: Record<string, string> = { "#63bdea": "marine", "#17130f": "ink", "#f98f99": "coral" };
+
+// Where each report lies and its turn in degrees. Wide screens: side by side, x and y in metres from the
+// middle of the desk (y up). Narrow: one above the other, nx from the middle and ty from the desk's top.
+const LAY = [
+  { x: -0.298, y: 0.042, r: -2.2, nx: -0.004, ty: 0.19, nr: -1.6 },
+  { x: -0.004, y: 0.026, r: 1.4, nx: 0.006, ty: 0.53, nr: 1.8 },
+  { x: 0.292, y: 0.038, r: -1.1, nx: -0.002, ty: 0.87, nr: -1.2 },
+];
+
 export default function BlogPage() {
+  const articles = getArticles();
+  const lead = articles.find((a) => a.lead)?.lead;
+
   return (
-    <div className="lf lf-cs-page flex-1" style={{ "--band": "var(--paper)" } as React.CSSProperties}>
-      <header className="lf-cs-top">
+    <div className="lf flex-1">
+      <header className="lf-cs-top" style={{ "--band": "var(--paper)" } as React.CSSProperties}>
         <Link href="/">Back to the site</Link>
       </header>
+      <div className="lf-blog-head">
+        <h1>Blog</h1>
+        <p className="lf-blog-lede">{description}</p>
+      </div>
 
-      <main>
-        <section className="lf-bi" aria-labelledby="blog-h">
-          <h1 id="blog-h">Blog</h1>
-          <ol className="lf-bi-list">
-            {getArticles().map((a, i) => (
-              <li key={a.slug}>
-                {a.lead && (
-                  <Link
-                    href={`/blog/${a.slug}`}
-                    className="lf-bi-tile"
-                    style={{ "--band": a.cover.ground } as React.CSSProperties}
-                    tabIndex={-1}
-                    aria-hidden
-                  >
-                    <span className="lf-phone">
-                      <span className="lf-phone-screen">
-                        <ScreenImage figure={a.lead} sizes="(max-width: 760px) 36vw, 160px" priority={i === 0} />
+      <main className="lf-desk">
+        <ol className="lf-desk-list">
+          {articles.map((a, i) => {
+            const at = LAY[i % LAY.length];
+            const card = covers[a.cover.ground] ?? "marine";
+            return (
+              <li
+                key={a.slug}
+                className="lf-desk-report"
+                data-tone={a.cover.tone}
+                style={
+                  {
+                    "--x": at.x,
+                    "--y": at.y,
+                    "--r": at.r,
+                    "--nx": at.nx,
+                    "--ty": at.ty,
+                    "--nr": at.nr,
+                  } as React.CSSProperties
+                }
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="lf-desk-shadow" src={`/blog/desk/shadow-${card}.webp`} alt="" />
+                <div className="lf-desk-lift">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="lf-desk-card" src={`/blog/desk/report-${card}.webp`} alt="" />
+                  <div className="lf-desk-cover">
+                    <h2>
+                      <Link href={`/blog/${a.slug}`}>{a.title}</Link>
+                    </h2>
+                    <ol className="lf-desk-rules" aria-label="The rules it covers">
+                      {a.sections
+                        .filter((s) => s.number)
+                        .map((s) => (
+                          <li key={s.id}>
+                            <span className="lf-p-n">{s.number}</span>
+                            {s.title}
+                          </li>
+                        ))}
+                    </ol>
+                    <p className="lf-desk-foot">
+                      <span>
+                        Maria Bonete<span aria-hidden> · </span>
+                        <time dateTime={a.date}>{formatDate(a.date)}</time>
                       </span>
-                    </span>
-                  </Link>
-                )}
-                <div className="lf-bi-text">
-                  <h2>
-                    <Link href={`/blog/${a.slug}`}>{a.title}</Link>
-                  </h2>
-                  <p className="lf-p-byline">
-                    <time dateTime={a.date}>{formatDate(a.date)}</time>
-                    <span aria-hidden> · </span>
-                    {a.minutes} min read
-                    {a.project && (
-                      <>
-                        <span aria-hidden> · </span>
-                        {a.project.name}
-                      </>
-                    )}
-                  </p>
-                  <p className="lf-bi-summary">{a.summary}</p>
-                  <ol className="lf-bi-rules" aria-label="The rules it covers">
-                    {a.sections
-                      .filter((s) => s.number)
-                      .map((s) => (
-                        <li key={s.id}>
-                          <span className="lf-p-n">{s.number}</span>
-                          {s.title}
-                        </li>
-                      ))}
-                  </ol>
+                      <br />
+                      <span>
+                        {a.project && (
+                          <>
+                            {a.project.name}
+                            <span aria-hidden> · </span>
+                          </>
+                        )}
+                        {a.minutes} min read
+                      </span>
+                    </p>
+                  </div>
                 </div>
               </li>
-            ))}
-          </ol>
+            );
+          })}
+        </ol>
 
-          <nav className="lf-p-end" aria-label="More">
-            <Link href="/#work">See the work</Link>
-            <a href={`mailto:${person.email}`}>Email me</a>
-            <a href={person.links.linkedin} target="_blank" rel="noreferrer">
-              Talk to me on LinkedIn
-            </a>
-          </nav>
-        </section>
+        {lead && (
+          <div className="lf-desk-phone lf-phone" aria-hidden>
+            <div className="lf-phone-screen">
+              <ScreenImage figure={lead} sizes="160px" />
+            </div>
+          </div>
+        )}
+        <div className="lf-desk-leaves" aria-hidden />
       </main>
+
+      <Close className="lf-blog-close" onward={{ href: "/#work", label: "See the work" }} />
     </div>
   );
 }
