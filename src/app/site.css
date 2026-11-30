@@ -151,7 +151,7 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 /* The room and the things standing in it come as AVIF with a WebP fallback; the <picture> adds no box. */
 .lf-object > picture { display: contents; }
 /* On arrival, until the room and the things standing in it have loaded, their place holds a small
-   picture of the studio inlined in the page (studio-preview.ts, 640 px); then the full render fades in
+   picture of the studio inlined in the page (studio-preview.ts, 960 px); then the full render fades in
    over it (280ms) and the picture goes, so the studio sharpens in place, in one piece (studio-reveal.ts
    sets data-reveal). Opacity only: nothing moves. */
 .lf-studio[data-reveal]::before {

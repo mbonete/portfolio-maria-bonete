@@ -1,15 +1,16 @@
 #!/bin/zsh
 # The hero's preview: the studio at rest (the room with the things standing in it, as the page stacks
-# them) as a small picture, 640 px wide and AVIF at quality 35 (about 10 KB), inlined in the page, where
-# it holds the studio's place until the full render has loaded (studio-reveal.ts). On a phone it reads
-# as the real studio, a little soft; the render then sharpens it in place. Reads
+# them) as a small picture, 960 px wide and AVIF at quality 35 (about 16 KB), inlined in the page, where
+# it holds the studio's place until the full render has loaded (studio-reveal.ts). It reads as the real
+# studio, a little soft on a laptop's retina screen; the render then sharpens it in place. (640 px was
+# smeared on a laptop; 1200 px gains little more for its bytes.) Reads
 # public/studio/*-2400.webp and the boxes in studio-layers.ts; writes
 # src/app/_components/studio-preview.ts. Rerun after encode-layers.sh.
 set -e
 D=${0:A:h}; P=$D/../../public/studio; TS=$D/../../src/app/_components/studio-layers.ts
 OUT=$D/../../src/app/_components/studio-preview.ts
 T=$(mktemp -d); trap 'rm -rf $T' EXIT
-W=640; Q=35
+W=960; Q=35
 
 # each cut-out at its place in the frame, over the room
 args=($P/studio-2400.webp)

@@ -24,8 +24,8 @@ and the keyboard LEDs' extra light, each answering a click with a CC0 sound.
    `KEYS_K=20 ./encode-layers.sh` writes their web sizes, the hit map (`hit.png`) and
    `src/app/_components/studio-layers.ts` (where each layer sits).
    Then `./avif.sh` writes AVIF copies of the room and the four cut-outs (what the studio waits for
-   before it appears), and `./preview.sh` writes `src/app/_components/studio-preview.ts`, a 640 px
-   picture of the studio (about 10 KB) the page shows in its place until the render has loaded.
+   before it appears), and `./preview.sh` writes `src/app/_components/studio-preview.ts`, a 960 px
+   picture of the studio (about 16 KB) the page shows in its place until the render has loaded.
 7. The sounds: `./sounds.sh NAME SOURCE START SECONDS [PEAK_DB]` for each (sources in `ASSETS.md`) writes
    `public/studio/NAME.mp3`.
 
