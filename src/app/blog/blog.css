@@ -12,7 +12,7 @@
   position: relative;
   overflow: hidden;
   height: calc(var(--ppm) * 0.56);
-  background: #c0915e url("/blog/desk/desk.webp") center / calc(var(--ppm) * 1.8) auto no-repeat;
+  background: #c0915e var(--desk-img) center / calc(var(--ppm) * 1.8) auto no-repeat;
 }
 .lf-desk-list { margin: 0; padding: 0; list-style: none; }
 
@@ -83,7 +83,7 @@
   /* Shifted (metres) so the leaves, not just their stems, fall across the reports. */
   --lx: 0.23;
   --ly: 0.15;
-  background: url("/blog/desk/leaves.webp") calc(50% + var(--lx) * var(--ppm)) calc(50% + var(--ly) * var(--ppm)) / calc(var(--ppm) * 1.8) auto no-repeat;
+  background: var(--leaves-img) calc(50% + var(--lx) * var(--ppm)) calc(50% + var(--ly) * var(--ppm)) / calc(var(--ppm) * 1.8) auto no-repeat;
   transform-origin: 0 0;
   animation: lf-desk-sway 11s ease-in-out infinite alternate;
 }

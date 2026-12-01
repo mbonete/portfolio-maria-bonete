@@ -147,13 +147,21 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
   user-select: none;
   -webkit-user-select: none;
 }
-.lf-object > *, .lf-object > picture > img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.lf-object > * { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+/* The render (the room and everything over it) fills the studio's box: its layers share one cell, and
+   the ones placed over the room are absolute within it. */
+.lf-object > .lf-studio-render { position: relative; display: grid; }
+.lf-studio-render > *, .lf-studio-render > picture > img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
 /* The room and the things standing in it come as AVIF with a WebP fallback; the <picture> adds no box. */
-.lf-object > picture { display: contents; }
+.lf-studio-render > picture { display: contents; }
 /* On arrival, until the room and the things standing in it have loaded, their place holds a small
-   picture of the studio inlined in the page (studio-preview.ts, 960 px); then the full render fades in
-   over it (280ms) and the picture goes, so the studio sharpens in place, in one piece (studio-reveal.ts
-   sets data-reveal). Opacity only: nothing moves. */
+   picture of the studio inlined in the page (studio-preview.ts, 960 px); then the render and the picture
+   cross-fade (280ms), so the studio sharpens in place, in one piece (studio-reveal.ts sets data-reveal and
+   takes it off once the fade is over). Both are transparent over the ground, the floor shadows partly:
+   drawn one over the other, the shadows would show twice as dark mid-fade. So the render is added to the
+   picture as light (plus-lighter) while one goes down as the other comes up, and the sum is the studio
+   all the way through. Opacity only: nothing moves. */
+.lf-studio[data-reveal] { isolation: isolate; }
 .lf-studio[data-reveal]::before {
   content: "";
   position: absolute;
@@ -161,14 +169,14 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
   z-index: -1;
   background: var(--preview) center / 100% 100% no-repeat;
   pointer-events: none;
-  transition: opacity 220ms var(--ease) 160ms;
 }
-.lf-studio[data-reveal="in"]::before { opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .lf-studio[data-reveal]::before { transition: none; }
+.lf-studio[data-reveal] > .lf-studio-render { mix-blend-mode: plus-lighter; }
+.lf-studio[data-reveal]::before, .lf-studio[data-reveal] > .lf-studio-render { transition: opacity 280ms var(--ease); }
+.lf-studio[data-reveal="wait"] > .lf-studio-render, .lf-studio[data-reveal="in"]::before { opacity: 0; }
+/* Without plus-lighter, the render takes the picture's place at once. */
+@supports not (mix-blend-mode: plus-lighter) {
+  .lf-studio[data-reveal]::before, .lf-studio[data-reveal] > .lf-studio-render { transition: none; }
 }
-.lf-studio[data-reveal] img[data-part] { transition: opacity 280ms var(--ease); }
-.lf-studio[data-reveal="wait"] img[data-part] { opacity: 0; }
 /* The interactive layers sit on the studio at their place in its frame (StudioScene sets each box). */
 .lf-studio .lf-layer { position: absolute; height: auto; pointer-events: none; }
 .lf-layer-conga { transform-origin: 50% 97%; }
@@ -177,7 +185,7 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 /* The painting's next stage and the computer's next colours, faded in over the room. */
 .lf-swap { opacity: 0; transition: opacity 450ms var(--ease); }
 /* The flash's burst at the camera, added as light. */
-.lf-studio > .lf-burst {
+.lf-studio-render > .lf-burst {
   position: absolute;
   width: 7%;
   aspect-ratio: 1;
@@ -194,7 +202,7 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 }
 /* The middle monitor's code, drawn in the frame's px (--k = studio width / frame width) through
    a perspective matrix onto the screen, and the glass's glow added over it; both shown once it scrolls. */
-.lf-studio > .lf-ide {
+.lf-studio-render > .lf-ide {
   position: absolute;
   inset: 0 auto auto 0;
   width: 0;
@@ -206,12 +214,12 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 }
 .lf-ide-win { position: absolute; inset: 0 auto auto 0; overflow: hidden; transform-origin: 0 0; }
 .lf-ide-win > img { display: block; width: 100%; height: auto; }
-.lf-studio > .lf-ide-glow { visibility: hidden; mix-blend-mode: plus-lighter; }
+.lf-studio-render > .lf-ide-glow { visibility: hidden; mix-blend-mode: plus-lighter; }
 @supports not (mix-blend-mode: plus-lighter) {
-  .lf-studio > .lf-ide-glow { mix-blend-mode: screen; }
+  .lf-studio-render > .lf-ide-glow { mix-blend-mode: screen; }
 }
 /* The buttons are for the keyboard; a pointer goes through them to the studio's own hit test. */
-.lf-studio > .lf-hit {
+.lf-studio-render > .lf-hit {
   position: absolute;
   padding: 0;
   border: 0;
@@ -219,7 +227,7 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
   background: none;
   pointer-events: none;
 }
-.lf-studio > .lf-hit:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.lf-studio-render > .lf-hit:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
 .lf-foot {
   display: flex;

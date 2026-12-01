@@ -3,6 +3,7 @@ import Link from "next/link";
 import { formatDate, getArticles } from "@/blog";
 import { ScreenImage } from "@/app/_components/Figure";
 import Close from "@/app/_components/Close";
+import { desk } from "@/renders";
 import { share } from "@/share";
 import "./blog.css";
 
@@ -45,7 +46,10 @@ export default function BlogPage() {
         <p className="lf-blog-lede">{description}</p>
       </div>
 
-      <main className="lf-desk">
+      <main
+        className="lf-desk"
+        style={{ "--desk-img": `url(${desk("desk.webp")})`, "--leaves-img": `url(${desk("leaves.webp")})` } as React.CSSProperties}
+      >
         <ol className="lf-desk-list">
           {articles.map((a, i) => {
             const at = LAY[i % LAY.length];
@@ -67,10 +71,10 @@ export default function BlogPage() {
                 }
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="lf-desk-shadow" src={`/blog/desk/shadow-${card}.webp`} alt="" />
+                <img className="lf-desk-shadow" src={desk(`shadow-${card}.webp`)} alt="" />
                 <div className="lf-desk-lift">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="lf-desk-card" src={`/blog/desk/report-${card}.webp`} alt="" />
+                  <img className="lf-desk-card" src={desk(`report-${card}.webp`)} alt="" />
                   <div className="lf-desk-cover">
                     <h2>
                       <Link href={`/blog/${a.slug}`}>{a.title}</Link>
