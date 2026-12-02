@@ -169,7 +169,7 @@ function play(t: Thing) {
 }
 
 // One layer of the stack, placed over its box in the frame.
-// `part`: shown at rest, so the studio waits for it before appearing (see studio-reveal.ts).
+// `part`: shown at rest, so the studio waits for it before appearing (see public/scripts/arrival.js).
 function Layer({ name, box, className = "", part, ref }: { name: string; box: Box; className?: string; part?: boolean; ref?: (el: HTMLImageElement | null) => void }) {
   const f = box.w / FRAME.w;
   const set = (ext: string) => WIDTHS.map((s) => `${studio(`${name}-${s}.${ext}`)} ${Math.round((box.w * s) / FRAME.w)}w`).join(", ");
@@ -469,7 +469,7 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
     <>
       <div className="lf-stage">
         {name}
-        {/* data-reveal is set by the page's inline script before React loads (studio-reveal.ts). */}
+        {/* data-reveal is set by the page's script before React loads (public/scripts/arrival.js). */}
         <div
           className="lf-object lf-studio"
           ref={boxRef}
@@ -492,7 +492,7 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
                 alt="A studio set out on the blue ground: a gold-leaf folding screen painted with a violet stream and a plum branch, a potted monstera, a desk with three monitors showing Prompt Beach, a code editor and Switchboard, a computer with lit fans, a plush capybara in a scarf, a coffee tray, a stack of books with a camera on top, maracas, a conga, and an easel holding an unfinished abstract painting, a palette at its foot."
                 fetchPriority="high"
                 draggable={false}
-                data-part=""
+                data-part="room"
               />
             </picture>
             <div className="lf-ide" ref={keep("ide")} aria-hidden>

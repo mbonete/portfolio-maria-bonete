@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { aiIntro, aiPractices, caseStudies, entries, experience, marineWobbles, person, promptBeach, studiolo, switchboard } from "@/content";
 import StudioScene from "./_components/StudioScene";
-import { STUDIO_REVEAL } from "./_components/studio-reveal";
+import Arrival from "./_components/Arrival";
 import LoopVideo from "./_components/LoopVideo";
 import { BandVideo, CloseVideo } from "./_components/BandVideo";
 import Devices from "./_components/Devices";
@@ -276,7 +276,7 @@ export default function LabF() {
             </div>
           }
         />
-        <script dangerouslySetInnerHTML={{ __html: STUDIO_REVEAL }} />
+        <Arrival run="studio" />
       </section>
 
       <main>

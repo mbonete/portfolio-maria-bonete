@@ -113,7 +113,7 @@
 }
 .lf-name-ghost { color: transparent; user-select: none; }
 /* Until both faces have loaded, text whose place depends on their exact letters waits unseen
-   (fonts-wait.ts): the facts tucked into the name, and the blog's reading column and list. */
+   (public/scripts/arrival.js): the facts tucked into the name, and the blog's reading column and list. */
 html[data-fonts="wait"] :is(.lf-tag, .lf-p-read, .lf-desk-cover) { visibility: hidden; }
 /* The name itself waits unseen for its face anyway (font-display: block); when it waited, it fades in
    (the facts in it with it), like the studio below it. */
@@ -156,7 +156,7 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 .lf-studio-render > picture { display: contents; }
 /* On arrival, until the room and the things standing in it have loaded, their place holds a small
    picture of the studio inlined in the page (studio-preview.ts, 960 px); then the render and the picture
-   cross-fade (280ms), so the studio sharpens in place, in one piece (studio-reveal.ts sets data-reveal and
+   cross-fade (280ms), so the studio sharpens in place, in one piece (public/scripts/arrival.js sets data-reveal and
    takes it off once the fade is over). Both are transparent over the ground, the floor shadows partly:
    drawn one over the other, the shadows would show twice as dark mid-fade. So the render is added to the
    picture as light (plus-lighter) while one goes down as the other comes up, and the sum is the studio

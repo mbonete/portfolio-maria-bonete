@@ -1,6 +1,7 @@
-# The studio's and the blog desk's renders: their URLs carry a hash of their folder (src/renders.ts), so
-# browsers can keep them for a year. Without this, Netlify serves them with max-age=0 and every visit asks
-# for each one again; on the home page that wait showed the small picture of the studio on every refresh.
+# The studio's and the blog desk's renders, and the pages' script: their URLs carry a hash of their folder
+# (src/renders.ts, Arrival.tsx), so browsers can keep them for a year. Without this, Netlify serves them
+# with max-age=0 and every visit asks for each one again; on the home page that wait showed the small
+# picture of the studio on every refresh.
 [[headers]]
   for = "/studio/*"
   [headers.values]
@@ -8,5 +9,10 @@
 
 [[headers]]
   for = "/blog/desk/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/scripts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"

@@ -12,7 +12,20 @@
   position: relative;
   overflow: hidden;
   height: calc(var(--ppm) * 0.56);
-  background: #c0915e var(--desk-img) center / calc(var(--ppm) * 1.8) auto no-repeat;
+  /* Under the oak's render: a small picture of it, inlined, which is the ground until the render is in. */
+  background: #c0915e var(--desk-preview) center / calc(var(--ppm) * 1.8) auto no-repeat;
+}
+/* The renders come as AVIF with a WebP fallback; the <picture> adds no box. */
+.lf-desk picture { display: contents; }
+/* The oak: 1.8 by 1.2 m of desk, centred. */
+.lf-desk-oak {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--ppm) * 1.8);
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
 }
 .lf-desk-list { margin: 0; padding: 0; list-style: none; }
 
@@ -27,6 +40,9 @@
   transform: translate(-50%, -50%) rotate(calc(var(--r) * 1deg));
 }
 .lf-desk-shadow, .lf-desk-lift, .lf-desk-card { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The card's place, in its lit colour, under the title until the card's render is in: 4.1 cm in from the
+   render's edges, a millimetre inside the card's outline in it, so none of it shows past the card. */
+.lf-desk-lift::before { content: ""; position: absolute; inset: calc(var(--ppm) * 0.041); background: var(--lit); }
 .lf-desk-shadow, .lf-desk-lift { transition: transform 380ms var(--ease), filter 380ms var(--ease); }
 /* Pointed at, the report lifts toward the window and its shadow moves away from it and softens. */
 .lf-desk-report:has(a:hover, a:focus-visible) { z-index: 2; }
@@ -83,14 +99,32 @@
   /* Shifted (metres) so the leaves, not just their stems, fall across the reports. */
   --lx: 0.23;
   --ly: 0.15;
-  background: var(--leaves-img) calc(50% + var(--lx) * var(--ppm)) calc(50% + var(--ly) * var(--ppm)) / calc(var(--ppm) * 1.8) auto no-repeat;
   transform-origin: 0 0;
+  /* The page sets it to where the clock says on arrival (public/scripts/arrival.js, one there-and-back = 22 s). */
   animation: lf-desk-sway 11s ease-in-out infinite alternate;
+}
+.lf-desk-leaves-img {
+  position: absolute;
+  left: calc(50% + var(--lx) * var(--ppm));
+  top: calc(50% + var(--ly) * var(--ppm));
+  width: calc(var(--ppm) * 1.8);
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
 }
 @keyframes lf-desk-sway {
   from { transform: rotate(-0.5deg) translate(-0.4%, 0); }
   to { transform: rotate(0.5deg) translate(0.5%, 0.3%); }
 }
+
+/* On arrival on a slow connection, the articles are there from the start: the desk holds a small picture of
+   its oak, and each report its cover's colour under its title. The things on the desk (cards, shadows,
+   leaves) and the phone wait unseen until those renders have all loaded, then fade in together (280ms);
+   the oak's render fades in over its picture when it has loaded, so the desk sharpens in place
+   (public/scripts/arrival.js). The picture is the oak alone, so no shadow is drawn twice as they fade
+   in. Opacity only: nothing moves. */
+.lf-desk[data-things] :is(img[data-part]:not(.lf-desk-oak), .lf-desk-phone), .lf-desk[data-oak] .lf-desk-oak { transition: opacity 280ms var(--ease); }
+.lf-desk[data-things="wait"] :is(img[data-part]:not(.lf-desk-oak), .lf-desk-phone), .lf-desk[data-oak="wait"] .lf-desk-oak { opacity: 0; }
 
 /* Narrow: the reports one above the other, the phone below them. Placed from the desk's top edge (metres
    to each centre, --ty), so the first report always starts 4 cm into the desk and nothing is cut. The band
