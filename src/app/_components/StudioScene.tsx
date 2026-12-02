@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent as PointerEventR, type ReactNode } from "react";
 import { BREEZE, CUTOUTS, FLASH_HEAD, FRAME, HIT, HIT_GREY, LIGHTS, SWAPS, TARGETS } from "./studio-layers";
 import { STUDIO_PREVIEW } from "./studio-preview";
+import { studio } from "@/renders";
 
 // The hero's object: the studio, rendered in Blender (tools/studio), on the blue ground under the
 // name. Nine things in it answer a click or tap, all but the monitors with a sound: the conga gives a
@@ -137,7 +138,7 @@ const decoded = new Map<Thing, Promise<AudioBuffer>>();
 function fetchSounds() {
   for (const t of THINGS) {
     if (raw.has(t) || SILENT.includes(t)) continue;
-    const bytes = fetch(`/studio/${t}.mp3`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)));
+    const bytes = fetch(studio(`${t}.mp3`)).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)));
     bytes.catch(() => {}); // a sound that will not load leaves the click silent, nothing more
     raw.set(t, bytes);
   }
@@ -168,17 +169,17 @@ function play(t: Thing) {
 }
 
 // One layer of the stack, placed over its box in the frame.
-// `part`: shown at rest, so the studio waits for it before appearing (see studio-reveal.ts).
+// `part`: shown at rest, so the studio waits for it before appearing (see public/scripts/arrival.js).
 function Layer({ name, box, className = "", part, ref }: { name: string; box: Box; className?: string; part?: boolean; ref?: (el: HTMLImageElement | null) => void }) {
   const f = box.w / FRAME.w;
-  const set = (ext: string) => WIDTHS.map((s) => `/studio/${name}-${s}.${ext} ${Math.round((box.w * s) / FRAME.w)}w`).join(", ");
+  const set = (ext: string) => WIDTHS.map((s) => `${studio(`${name}-${s}.${ext}`)} ${Math.round((box.w * s) / FRAME.w)}w`).join(", ");
   const sizes = `(max-width: 760px) calc(96vw * ${f.toFixed(4)}), calc(80vw * ${f.toFixed(4)})`;
   const img = (
     // eslint-disable-next-line @next/next/no-img-element -- art-directed srcset, not next/image
     <img
       ref={ref}
       className={`lf-layer ${className}`}
-      src={`/studio/${name}-1200.webp`}
+      src={studio(`${name}-1200.webp`)}
       srcSet={set("webp")}
       sizes={sizes}
       width={box.w}
@@ -238,7 +239,7 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
       if (gone) return;
       fetchSounds();
       const img = new Image();
-      img.src = "/studio/hit.png";
+      img.src = studio("hit.png");
       img
         .decode()
         .then(() => {
@@ -351,7 +352,7 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
   function loadBreeze() {
     breezing.current ??= Promise.all(
       Array.from({ length: BREEZE.frames }, (_, k) =>
-        fetch(`/studio/monstera-f${String(k + 1).padStart(2, "0")}.webp`)
+        fetch(studio(`monstera-f${String(k + 1).padStart(2, "0")}.webp`))
           .then((r) => r.blob())
           .then((b) => createImageBitmap(b)),
       ),
@@ -468,7 +469,7 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
     <>
       <div className="lf-stage">
         {name}
-        {/* data-reveal is set by the page's inline script before React loads (studio-reveal.ts). */}
+        {/* data-reveal is set by the page's script before React loads (public/scripts/arrival.js). */}
         <div
           className="lf-object lf-studio"
           ref={boxRef}
@@ -477,74 +478,78 @@ export default function StudioScene({ name, intro }: { name: ReactNode; intro: R
           style={{ "--preview": STUDIO_PREVIEW } as React.CSSProperties}
           suppressHydrationWarning
         >
-          <picture>
-            <source type="image/avif" srcSet={WIDTHS.map((w) => `/studio/studio-${w}.avif ${w}w`).join(", ")} sizes="(max-width: 760px) 96vw, 80vw" />
-            <img
-              src="/studio/studio-1200.webp"
-              srcSet={WIDTHS.map((w) => `/studio/studio-${w}.webp ${w}w`).join(", ")}
-              sizes="(max-width: 760px) 96vw, 80vw"
-              width={FRAME.w}
-              height={FRAME.h}
-              alt="A studio set out on the blue ground: a gold-leaf folding screen painted with a violet stream and a plum branch, a potted monstera, a desk with three monitors showing Prompt Beach, a code editor and Switchboard, a computer with lit fans, a plush capybara in a scarf, a coffee tray, a stack of books with a camera on top, maracas, a conga, and an easel holding an unfinished abstract painting, a palette at its foot."
-              fetchPriority="high"
-              draggable={false}
-              data-part=""
-            />
-          </picture>
-          <div className="lf-ide" ref={keep("ide")} aria-hidden>
-            <div className="lf-ide-win" style={{ width: IDE.win.w, height: IDE.win.h, transform: `matrix3d(${IDE.matrix.join(",")})` }}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- a texture drawn through a transform */}
-              {extras && <img ref={keep("ide-strip")} src="/studio/ide-strip.webp" alt="" draggable={false} />}
+          {/* The render: the room and everything over it, in one box, so on arrival it can cross-fade
+              with the picture under it as one image (site.css). */}
+          <div className="lf-studio-render">
+            <picture>
+              <source type="image/avif" srcSet={WIDTHS.map((w) => `${studio(`studio-${w}.avif`)} ${w}w`).join(", ")} sizes="(max-width: 760px) 96vw, 80vw" />
+              <img
+                src={studio("studio-1200.webp")}
+                srcSet={WIDTHS.map((w) => `${studio(`studio-${w}.webp`)} ${w}w`).join(", ")}
+                sizes="(max-width: 760px) 96vw, 80vw"
+                width={FRAME.w}
+                height={FRAME.h}
+                alt="A studio set out on the blue ground: a gold-leaf folding screen painted with a violet stream and a plum branch, a potted monstera, a desk with three monitors showing Prompt Beach, a code editor and Switchboard, a computer with lit fans, a plush capybara in a scarf, a coffee tray, a stack of books with a camera on top, maracas, a conga, and an easel holding an unfinished abstract painting, a palette at its foot."
+                fetchPriority="high"
+                draggable={false}
+                data-part="room"
+              />
+            </picture>
+            <div className="lf-ide" ref={keep("ide")} aria-hidden>
+              <div className="lf-ide-win" style={{ width: IDE.win.w, height: IDE.win.h, transform: `matrix3d(${IDE.matrix.join(",")})` }}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- a texture drawn through a transform */}
+                {extras && <img ref={keep("ide-strip")} src={studio("ide-strip.webp")} alt="" draggable={false} />}
+              </div>
             </div>
-          </div>
-          {extras && (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element -- a layer of the render */}
-              <img className="lf-layer lf-ide-glow" ref={keep("ide-glow")} src="/studio/ide-glow.webp" style={at(IDE.glow)} alt="" aria-hidden draggable={false} />
-              {(["tower", "easel"] as const).flatMap((r) =>
-                Array.from({ length: SWAPS[r].count }, (_, k) => (
-                  <Layer
-                    key={`${r}-${k + 1}`}
-                    name={`${r}-${r === "tower" ? "p" : "s"}${k + 1}`}
-                    box={SWAPS[r]}
-                    className="lf-swap"
-                    ref={keep(`${r}-${k + 1}`)}
-                  />
-                )),
-              )}
-              <Layer name="keys" box={LIGHTS.keys} className="lf-glow" ref={keep("keys")} />
-              <Layer name="flash" box={LIGHTS.flash} className="lf-glow" ref={keep("camera")} />
-            </>
-          )}
-          <Layer name="monstera" box={CUTOUTS.monstera} ref={keep("monstera")} part />
-          <canvas
-            ref={keep("monstera-canvas")}
-            className="lf-layer lf-breeze"
-            style={{ ...at(CUTOUTS.monstera), visibility: "hidden" }}
-            aria-hidden
-          />
-          {(["capybara", "conga", "maracas"] as const).map((t) => (
-            <Layer key={t} name={t} box={CUTOUTS[t]} className={`lf-layer-${t}`} ref={keep(t)} part />
-          ))}
-          <span
-            ref={keep("burst")}
-            className="lf-burst"
-            style={{ left: pct(FLASH_HEAD.x, FRAME.w), top: pct(FLASH_HEAD.y, FRAME.h) }}
-            aria-hidden
-          />
-          {THINGS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              className="lf-hit"
-              aria-label={LABEL[t]}
-              style={at(TARGETS[t])}
-              onClick={(e) => {
-                e.stopPropagation();
-                act(t);
-              }}
+            {extras && (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element -- a layer of the render */}
+                <img className="lf-layer lf-ide-glow" ref={keep("ide-glow")} src={studio("ide-glow.webp")} style={at(IDE.glow)} alt="" aria-hidden draggable={false} />
+                {(["tower", "easel"] as const).flatMap((r) =>
+                  Array.from({ length: SWAPS[r].count }, (_, k) => (
+                    <Layer
+                      key={`${r}-${k + 1}`}
+                      name={`${r}-${r === "tower" ? "p" : "s"}${k + 1}`}
+                      box={SWAPS[r]}
+                      className="lf-swap"
+                      ref={keep(`${r}-${k + 1}`)}
+                    />
+                  )),
+                )}
+                <Layer name="keys" box={LIGHTS.keys} className="lf-glow" ref={keep("keys")} />
+                <Layer name="flash" box={LIGHTS.flash} className="lf-glow" ref={keep("camera")} />
+              </>
+            )}
+            <Layer name="monstera" box={CUTOUTS.monstera} ref={keep("monstera")} part />
+            <canvas
+              ref={keep("monstera-canvas")}
+              className="lf-layer lf-breeze"
+              style={{ ...at(CUTOUTS.monstera), visibility: "hidden" }}
+              aria-hidden
             />
-          ))}
+            {(["capybara", "conga", "maracas"] as const).map((t) => (
+              <Layer key={t} name={t} box={CUTOUTS[t]} className={`lf-layer-${t}`} ref={keep(t)} part />
+            ))}
+            <span
+              ref={keep("burst")}
+              className="lf-burst"
+              style={{ left: pct(FLASH_HEAD.x, FRAME.w), top: pct(FLASH_HEAD.y, FRAME.h) }}
+              aria-hidden
+            />
+            {THINGS.map((t) => (
+              <button
+                key={t}
+                type="button"
+                className="lf-hit"
+                aria-label={LABEL[t]}
+                style={at(TARGETS[t])}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  act(t);
+                }}
+              />
+            ))}
+          </div>
         </div>
       </div>
       <div className="lf-foot">{intro}</div>

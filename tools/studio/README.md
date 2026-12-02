@@ -28,6 +28,9 @@ and the keyboard LEDs' extra light, each answering a click with a CC0 sound.
    picture of the studio (about 16 KB) the page shows in its place until the render has loaded.
 7. The sounds: `./sounds.sh NAME SOURCE START SECONDS [PEAK_DB]` for each (sources in `ASSETS.md`) writes
    `public/studio/NAME.mp3`.
+8. The blockout "How this site was built" shows: `blender -b --factory-startup -P blockout.py --
+   $PWD/renders/blockout.png 2400 256`, then `./encode.sh renders/blockout.png blockout` and AVIF copies
+   at quality 70 (`magick public/studio/blockout-W.webp -quality 70 public/studio/blockout-W.avif`).
 
 ## Files
 

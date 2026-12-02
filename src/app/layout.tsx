@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./site.css";
 import OverscrollColour from "./_components/OverscrollColour";
-import { FONTS_WAIT } from "./_components/fonts-wait";
+import Arrival from "./_components/Arrival";
 import { share, siteUrl } from "@/share";
 
 // Hina Mincho for the big names, Instrument Sans for everything else.
@@ -46,10 +46,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // data-fonts is set by the inline script below before React loads (fonts-wait.ts).
+    // data-fonts is set by the script below before React loads (public/scripts/arrival.js).
     <html lang="en" className={`${display.variable} ${text.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
-        <script dangerouslySetInnerHTML={{ __html: FONTS_WAIT }} />
+        <Arrival run="fonts" />
         <OverscrollColour />
         {children}
       </body>

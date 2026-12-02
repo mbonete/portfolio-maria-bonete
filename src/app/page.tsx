@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { aiIntro, aiPractices, caseStudies, entries, experience, marineWobbles, person, promptBeach, studiolo, switchboard } from "@/content";
 import StudioScene from "./_components/StudioScene";
-import { STUDIO_REVEAL } from "./_components/studio-reveal";
+import Arrival from "./_components/Arrival";
 import LoopVideo from "./_components/LoopVideo";
 import { BandVideo, CloseVideo } from "./_components/BandVideo";
 import Devices from "./_components/Devices";
 import Phone from "./_components/Phone";
 import StickyTop from "./_components/StickyTop";
+import CareerScale from "./_components/CareerScale";
+import ReadingMarker from "./_components/ReadingMarker";
 
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;
@@ -274,7 +276,7 @@ export default function LabF() {
             </div>
           }
         />
-        <script dangerouslySetInnerHTML={{ __html: STUDIO_REVEAL }} />
+        <Arrival run="studio" />
       </section>
 
       <main>
@@ -357,9 +359,10 @@ export default function LabF() {
             <h2 id="ai-h">Engineering, now with agents</h2>
             <p className="lf-ai-intro">{aiIntro}</p>
           </div>
-          <ol className="lf-principles">
+          {/* The five practices, then in the sixth place the evidence: this site's own build. */}
+          <div className="lf-principles">
             {aiPractices.map((p) => (
-              <li key={p.title}>
+              <div key={p.title} className="lf-principle">
                 <h3>{p.title}</h3>
                 <p>
                   {p.text}
@@ -371,38 +374,51 @@ export default function LabF() {
                     </>
                   )}
                 </p>
-              </li>
+              </div>
             ))}
-          </ol>
-          <p className="lf-built">
-            <Link href="/how-this-site-was-built">How this site was built</Link>
-          </p>
-          <p className="lf-repo">
-            <a href={person.links.siteRepo} {...ext}>
-              This site&apos;s code on GitHub
-            </a>
-            , with the instructions its agents follow.
-          </p>
+            <div className="lf-principle lf-built">
+              <p className="lf-built-link">
+                <Link href="/how-this-site-was-built">How this site was built</Link>
+              </p>
+              <p>
+                <a href={person.links.siteRepo} {...ext}>
+                  This site&apos;s code on GitHub
+                </a>
+                , with the instructions its agents follow.
+              </p>
+            </div>
+          </div>
         </section>
 
+        {/* Where the work happened: the heading and every role on one time scale held beside the roles
+            on wide screens, the role being read marked on the scale. */}
         <section id="experience" className="lf-exp" aria-labelledby="exp-h">
-          <div className="lf-exp-head">
+          <div className="lf-exp-side">
             <h2 id="exp-h">Experience</h2>
             <p className="lf-exp-note">Every role below was remote.</p>
+            <CareerScale />
           </div>
           <ol className="lf-exp-list">
             {experience.map((x) => (
-              <li key={x.id}>
+              <li key={x.id} id={`role-${x.id}`}>
                 <h3>{x.company}</h3>
                 <p className="lf-exp-meta">
                   {x.role}
-                  <span className="lf-exp-dates"> · {x.dates}</span>
+                  {/* A range breaks only between its stretches, never at a dash. */}
+                  <span className="lf-exp-dates">{x.dates.replaceAll(" – ", "\u00a0–\u00a0")}</span>
                 </p>
                 <ul>
                   {x.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
+                {x.link && (
+                  <p className="lf-exp-link">
+                    <a href={x.link.href} {...ext}>
+                      {x.link.label}
+                    </a>
+                  </p>
+                )}
                 {/* Each name keeps its dot, so a wrapped line never starts with one. */}
                 <p className="lf-exp-stack">
                   {x.stack.split(" · ").map((s, i, all) => (
@@ -414,6 +430,7 @@ export default function LabF() {
               </li>
             ))}
           </ol>
+          <ReadingMarker ids={experience.map((x) => `role-${x.id}`)} />
         </section>
 
         <section id="contact" className="lf-contact lf-close-block" aria-labelledby="contact-h">

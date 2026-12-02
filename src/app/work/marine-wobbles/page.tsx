@@ -7,6 +7,7 @@ import CaseVideo from "@/app/_components/CaseVideo";
 import LoopVideo from "@/app/_components/LoopVideo";
 import Phone from "@/app/_components/Phone";
 import { share } from "@/share";
+import NamedPoints from "@/app/_components/NamedPoints";
 
 const title = "Marine Wobbles: case study";
 const description =
@@ -135,21 +136,22 @@ export default function MarineWobblesCaseStudy() {
               turns, powers, coins, lives, the bots and the tuner. Everything that decides an outcome can run on a plain JVM,
               which is what makes the testing and the simulations below possible.
             </p>
-            <ul className="lf-cs-points">
-              <li>
-                <strong>One immutable session in a StateFlow.</strong>{" "}The view model holds the game as a data class that is
-                copied on every change; the UI collects it with the lifecycle.
-              </li>
-              <li>
-                <strong>A turn is one coroutine.</strong>{" "}Pop, settle and reshuffle run in the view model&apos;s scope, so
-                restarting a level cancels every pending step through structured concurrency, instead of the timer list and
-                run counter the prototype needed.
-              </li>
-              <li>
-                <strong>Few dependencies.</strong>{" "}No navigation library and no dependency injection: screens are state,
-                and the only swappable service, the shop, is an interface chosen by build type.
-              </li>
-            </ul>
+            <NamedPoints
+              items={[
+                {
+                  title: "One immutable session in a StateFlow",
+                  body: "The view model holds the game as a data class that is copied on every change; the UI collects it with the lifecycle.",
+                },
+                {
+                  title: "A turn is one coroutine",
+                  body: "Pop, settle and reshuffle run in the view model's scope, so restarting a level cancels every pending step through structured concurrency, instead of the timer list and run counter the prototype needed.",
+                },
+                {
+                  title: "Few dependencies",
+                  body: "No navigation library and no dependency injection: screens are state, and the only swappable service, the shop, is an interface chosen by build type.",
+                },
+              ]}
+            />
           </div>
         </section>
 

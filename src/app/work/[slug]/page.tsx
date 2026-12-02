@@ -6,6 +6,7 @@ import { caseStudies } from "@/content";
 import CaseEnd from "@/app/_components/CaseEnd";
 import CaseVideo from "@/app/_components/CaseVideo";
 import { share } from "@/share";
+import NamedPoints from "@/app/_components/NamedPoints";
 
 // The web case studies (Quote & Nod, Doorplate), in the same shape as Marine Wobbles': the project's colour
 // with its screens and demo, then the engineering in plain sections.
@@ -92,13 +93,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <section className="lf-cs-sec" aria-labelledby="decisions">
           <h2 id="decisions">Decisions worth a look</h2>
           <div className="lf-cs-body">
-            <ul className="lf-cs-points">
-              {c.decisions.map((d) => (
-                <li key={d.title}>
-                  <strong>{d.title}.</strong> {d.body}
-                </li>
-              ))}
-            </ul>
+            <NamedPoints items={c.decisions} />
           </div>
         </section>
 

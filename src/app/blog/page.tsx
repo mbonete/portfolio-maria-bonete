@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { formatDate, getArticles } from "@/blog";
 import { ScreenImage } from "@/app/_components/Figure";
+import Arrival from "@/app/_components/Arrival";
 import Close from "@/app/_components/Close";
+import { desk } from "@/renders";
 import { share } from "@/share";
+import { DESK_PREVIEW } from "./desk-preview";
 import "./blog.css";
 
 const title = "Blog";
@@ -20,8 +24,13 @@ export const metadata: Metadata = {
 // leaves' shadow are renders (tools/studio/blog_desk.py); the covers' text is HTML, printed onto the card
 // with a blend, so a new article needs no new render, only a new cover colour does.
 
-// Each cover card's render, by its colour.
-const covers: Record<string, string> = { "#63bdea": "marine", "#17130f": "ink", "#f98f99": "coral" };
+// Each cover card's render, by its colour, and the card's mean colour in it (lit, so a little off the flat
+// colour), which holds the card's place under the title until the render has loaded.
+const covers: Record<string, { card: string; lit: string }> = {
+  "#63bdea": { card: "marine", lit: "#6cc7f4" },
+  "#17130f": { card: "ink", lit: "#1f1916" },
+  "#f98f99": { card: "coral", lit: "#f7949d" },
+};
 
 // Where each report lies and its turn in degrees. Wide screens: side by side, x and y in metres from the
 // middle of the desk (y up). Narrow: one above the other, nx from the middle and ty from the desk's top.
@@ -31,9 +40,23 @@ const LAY = [
   { x: 0.292, y: 0.038, r: -1.1, nx: -0.002, ty: 0.87, nr: -1.2 },
 ];
 
+// A render as the page serves it: AVIF, with the WebP as the fallback (tools/studio/desk-encode.sh).
+// `data-part`: waited for on arrival (public/scripts/arrival.js).
+function Render({ name, className, priority }: { name: string; className: string; priority?: "high" | "low" }) {
+  return (
+    <picture>
+      <source type="image/avif" srcSet={desk(`${name}.avif`)} />
+      <img className={className} src={desk(`${name}.webp`)} alt="" fetchPriority={priority} data-part="" />
+    </picture>
+  );
+}
+
 export default function BlogPage() {
   const articles = getArticles();
   const lead = articles.find((a) => a.lead)?.lead;
+  // The phone comes in with the reports, ahead of the oak: its frame (a CSS background, found late) and
+  // its screen are fetched first.
+  if (lead) preload("/phone-frame.webp", { as: "image", fetchPriority: "high" });
 
   return (
     <div className="lf flex-1">
@@ -45,11 +68,13 @@ export default function BlogPage() {
         <p className="lf-blog-lede">{description}</p>
       </div>
 
-      <main className="lf-desk">
+      {/* data-things and data-oak are set by the script at the desk's end, before React loads (public/scripts/arrival.js). */}
+      <main className="lf-desk" style={{ "--desk-preview": DESK_PREVIEW } as React.CSSProperties} suppressHydrationWarning>
+        <Render name="desk" className="lf-desk-oak" priority="low" />
         <ol className="lf-desk-list">
           {articles.map((a, i) => {
             const at = LAY[i % LAY.length];
-            const card = covers[a.cover.ground] ?? "marine";
+            const { card, lit } = covers[a.cover.ground] ?? covers["#63bdea"];
             return (
               <li
                 key={a.slug}
@@ -63,14 +88,13 @@ export default function BlogPage() {
                     "--nx": at.nx,
                     "--ty": at.ty,
                     "--nr": at.nr,
+                    "--lit": lit,
                   } as React.CSSProperties
                 }
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="lf-desk-shadow" src={`/blog/desk/shadow-${card}.webp`} alt="" />
+                <Render name={`shadow-${card}`} className="lf-desk-shadow" />
                 <div className="lf-desk-lift">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="lf-desk-card" src={`/blog/desk/report-${card}.webp`} alt="" />
+                  <Render name={`report-${card}`} className="lf-desk-card" />
                   <div className="lf-desk-cover">
                     <h2>
                       <Link href={`/blog/${a.slug}`}>{a.title}</Link>
@@ -111,11 +135,14 @@ export default function BlogPage() {
         {lead && (
           <div className="lf-desk-phone lf-phone" aria-hidden>
             <div className="lf-phone-screen">
-              <ScreenImage figure={lead} sizes="160px" />
+              <ScreenImage figure={lead} sizes="160px" priority />
             </div>
           </div>
         )}
-        <div className="lf-desk-leaves" aria-hidden />
+        <div className="lf-desk-leaves" aria-hidden>
+          <Render name="leaves" className="lf-desk-leaves-img" priority="high" />
+        </div>
+        <Arrival run="desk" />
       </main>
 
       <Close className="lf-blog-close" onward={{ href: "/#work", label: "See the work" }} />

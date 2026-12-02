@@ -5,6 +5,7 @@ import CaseEnd from "@/app/_components/CaseEnd";
 import CopyCommand from "@/app/_components/CopyCommand";
 import Devices from "@/app/_components/Devices";
 import { share } from "@/share";
+import NamedPoints from "@/app/_components/NamedPoints";
 
 const title = `${s.title}: open source`;
 
@@ -60,13 +61,7 @@ export default function SwitchboardPage() {
           <h2 id="does">What it does</h2>
           <div className="lf-cs-body">
             <p>I run several coding agents at once in cmux, each in its own workspace. Switchboard reads cmux&apos;s live list of agents and sorts them:</p>
-            <ul className="lf-cs-points">
-              {s.lists.map((l) => (
-                <li key={l.title}>
-                  <strong>{l.title}.</strong> {l.body}
-                </li>
-              ))}
-            </ul>
+            <NamedPoints items={s.lists} />
             <p>
               Each row also shows the folder, the git branch, any dev-server ports and the pull request. A strip at the top counts
               how many agents were working over the last 15 minutes.
@@ -92,13 +87,7 @@ export default function SwitchboardPage() {
         <section className="lf-cs-sec" aria-labelledby="decisions">
           <h2 id="decisions">Decisions worth a look</h2>
           <div className="lf-cs-body">
-            <ul className="lf-cs-points">
-              {s.decisions.map((d) => (
-                <li key={d.title}>
-                  <strong>{d.title}.</strong> {d.body}
-                </li>
-              ))}
-            </ul>
+            <NamedPoints items={s.decisions} />
           </div>
         </section>
 
