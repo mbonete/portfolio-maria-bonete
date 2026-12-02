@@ -899,6 +899,48 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 .lf-steps section { padding-top: 20px; border-top: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); }
 .lf-steps h2 { font-size: clamp(1.625rem, 2.2vw, 2.25rem); line-height: 1.1; letter-spacing: -0.01em; }
 .lf-steps p { max-width: 36em; margin-top: 14px; font-size: clamp(1rem, 0.85rem + 0.35vw, 1.25rem); line-height: 1.6; }
+/* The sixth place: the code, its title a display link. */
+.lf-steps-code h2 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: text-underline-offset 220ms var(--ease); }
+.lf-steps-code h2 a:hover { text-underline-offset: 9px; }
+/* The head is the hero's frame (.lf-stage, .lf-name, .lf-tag, .lf-object, .lf-foot) with the studio's
+   blockout in the studio's place: the same camera, so the title rests on it as the name rests on the
+   studio. The title is twice the name's length, so it is set at two thirds of the unit, on one line,
+   narrower than the object under it; the unit is sized so the top bar, title, studio and the intro's two
+   lines fill one window together. No grain: that is the hero's ground only. */
+.lf-built-hero {
+  --hero-ground: var(--band);
+  --fg: var(--ink);
+  --u: max(3.4rem, min(16.8vw, calc((100svh - 190px) / 3.4), 24rem));
+  display: grid;
+  grid-template-rows: 1fr auto;
+  /* The window less the top bar above it. */
+  min-height: max(calc(100svh - 56px), 584px);
+  background: var(--band);
+  color: var(--fg);
+}
+.lf-built-hero .lf-stage { --n: calc(var(--u) * 0.66); }
+.lf-built-lede { max-width: calc(64 * var(--ch)); }
+.lf-blockout img { display: block; width: 100%; height: auto; }
+.lf-blockout > figcaption { grid-area: 2 / 1; }
+@media (max-width: 760px) {
+  /* Phones: the title on two lines at the screen's width, the studio under it, then its caption. */
+  .lf-built-hero { --u: 16.3vw; min-height: 0; }
+  .lf-built-hero .lf-stage { --n: 15vw; }
+  /* The render fades out at its sides, so it can take the screen's width; its caption keeps the gutter. */
+  .lf-built-hero .lf-object { width: 100%; }
+  .lf-blockout > .lf-blockout-caption { padding-inline: var(--gutter); }
+  .lf-blockout > .lf-blockout-caption {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+}
 
 .lf-cs-body { display: grid; gap: 18px; max-width: 40em; font-size: 1.0625rem; line-height: 1.6; }
 .lf-cs-body a { text-decoration: underline; text-underline-offset: 4px; }
