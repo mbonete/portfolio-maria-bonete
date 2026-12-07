@@ -14,23 +14,40 @@ self.lfArrival ??= (() => {
   const started = new WeakSet();
   const first = (el) => !!el && !started.has(el) && !!started.add(el);
 
-  // Hides `key` on `box` (data-<key>="wait") until every image in `parts` has finished loading and
-  // decoding, then shows it (data-<key>="in": the CSS fades it in, 280 ms) and takes the attribute off
-  // once the fade is over. An image that fails to load counts as arrived, so the rest still appear,
-  // unless `whole` then says the box can't be shown without it: then it stays hidden.
+  // Images that have arrived are held for the tab's life: a browser drops an image from memory once
+  // nothing shows it, and the next visit to its page, by a link inside the site, would find it not yet
+  // loaded and wait for it again, even from the cache.
+  const held = new Map();
+  const hold = (parts) => {
+    for (const { currentSrc: src, naturalWidth } of parts)
+      if (naturalWidth && !held.has(src)) held.set(src, Object.assign(new Image(), { src }));
+  };
+
+  // Hides `key` on `box` (data-<key>="wait") until every image in `parts` has finished loading. If they
+  // all came within QUICK ms, from the browser's cache, the box shows at once: a fade would only read
+  // as loading. Otherwise they decode, then the box shows (data-<key>="in": the CSS fades it in, 280 ms)
+  // and the attribute comes off once the fade is over. An image that fails to load counts as arrived, so
+  // the rest still appear, unless `whole` then says the box can't be shown without it: then it stays
+  // hidden.
+  const QUICK = 150;
   const wait = (box, key, parts, whole = () => true) => {
-    if (parts.every((img) => img.complete) && whole()) return;
+    if (parts.every((img) => img.complete) && whole()) return hold(parts);
     box.dataset[key] = "wait";
-    const arrived = (img) =>
+    const hidden = performance.now();
+    const loaded = (img) =>
       new Promise((done) => {
         if (img.complete) return done();
         img.addEventListener("load", done, { once: true });
         img.addEventListener("error", done, { once: true });
-      }).then(() => img.decode().catch(() => {}));
-    Promise.all(parts.map(arrived)).then(() => {
+      });
+    Promise.all(parts.map(loaded)).then(() => {
       if (!whole()) return;
-      box.dataset[key] = "in";
-      setTimeout(() => delete box.dataset[key], 400);
+      hold(parts);
+      if (performance.now() - hidden < QUICK) return void delete box.dataset[key];
+      return Promise.all(parts.map((img) => img.decode().catch(() => {}))).then(() => {
+        box.dataset[key] = "in";
+        setTimeout(() => delete box.dataset[key], 400);
+      });
     });
   };
 
@@ -54,8 +71,8 @@ self.lfArrival ??= (() => {
   };
 
   // The studio waits unseen until the room and the things standing in it (the images marked data-part)
-  // have loaded and decoded, then appears in one piece: site.css cross-fades it with the small picture of
-  // it inlined in the page. A slow connection never shows the room drawn halfway or a capybara floating
+  // have loaded, then appears in one piece: at once if they came from the cache, otherwise cross-faded
+  // (site.css) with the small picture of it inlined in the page. A slow connection never shows the room drawn halfway or a capybara floating
   // over a floor that hasn't arrived. There is no time limit: the picture is the whole studio, so it holds
   // the place for as long as the render takes. (A 6 s limit once showed the cut-outs without the room on
   // slow 3G.) StudioScene loads the studio's other layers once data-reveal has gone.

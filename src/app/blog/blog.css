@@ -119,7 +119,8 @@
 
 /* On arrival on a slow connection, the articles are there from the start: the desk holds a small picture of
    its oak, and each report its cover's colour under its title. The things on the desk (cards, shadows,
-   leaves) and the phone wait unseen until those renders have all loaded, then fade in together (280ms);
+   leaves) and the phone wait unseen until those renders have all loaded, then fade in together (280ms, or
+   at once if they came from the cache);
    the oak's render fades in over its picture when it has loaded, so the desk sharpens in place
    (public/scripts/arrival.js). The picture is the oak alone, so no shadow is drawn twice as they fade
    in. Opacity only: nothing moves. */

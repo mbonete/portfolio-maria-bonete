@@ -157,7 +157,7 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 /* On arrival, until the room and the things standing in it have loaded, their place holds a small
    picture of the studio inlined in the page (studio-preview.ts, 960 px); then the render and the picture
    cross-fade (280ms), so the studio sharpens in place, in one piece (public/scripts/arrival.js sets data-reveal and
-   takes it off once the fade is over). Both are transparent over the ground, the floor shadows partly:
+   takes it off once the fade is over; if the renders came from the cache, it takes it off at once, with no fade). Both are transparent over the ground, the floor shadows partly:
    drawn one over the other, the shadows would show twice as dark mid-fade. So the render is added to the
    picture as light (plus-lighter) while one goes down as the other comes up, and the sum is the studio
    all the way through. Opacity only: nothing moves. */
