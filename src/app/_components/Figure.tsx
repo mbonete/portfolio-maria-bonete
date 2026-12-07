@@ -39,6 +39,7 @@ export function ScreenImage({
     <Image
       src={screen}
       alt={figure.alt}
+      placeholder="blur"
       sizes={sizes}
       quality={90}
       priority={priority}

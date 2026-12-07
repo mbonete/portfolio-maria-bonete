@@ -53,6 +53,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             poster={
               <Image
                 src={c.band.desktop.src}
+                placeholder="blur"
                 alt=""
                 sizes="(max-width: 760px) 92vw, 90vw"
                 loading="eager"

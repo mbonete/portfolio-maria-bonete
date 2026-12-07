@@ -1,6 +1,6 @@
 "use client";
 
-import type { StaticImageData } from "next/image";
+import { getImageProps, type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { loopVideo } from "@/renders";
 import { onWarm } from "./Warm";
@@ -10,11 +10,13 @@ import { onWarm } from "./Warm";
 // or earlier, when the home page loads the rest of the site in the background (Warm.tsx): then the whole
 // video loads ahead on a fast connection, unless motion is reduced. Until then the loops further down the
 // page don't take bandwidth from the hero on arrival. The phone's screen has a fixed shape, so nothing
-// moves when they arrive.
+// moves when they arrive, and a blurred copy of the poster, inlined in the page, holds its place.
 export default function LoopVideo({ src, poster, label }: { src: string; poster: StaticImageData; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   const [whole, setWhole] = useState(false);
+  const { backgroundImage, backgroundSize, backgroundPosition, backgroundRepeat } =
+    getImageProps({ src: poster, alt: "", placeholder: "blur" }).props.style ?? {};
 
   useEffect(
     () =>
@@ -60,6 +62,7 @@ export default function LoopVideo({ src, poster, label }: { src: string; poster:
       playsInline
       preload={whole ? "auto" : near ? "metadata" : "none"}
       aria-label={label}
+      style={{ backgroundImage, backgroundSize, backgroundPosition, backgroundRepeat }}
     />
   );
 }

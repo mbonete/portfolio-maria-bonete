@@ -172,13 +172,13 @@ const bands: Band[] = [
     showcase: (
       <div className="lf-phones">
         <Phone>
-          <Image src={bpmTapping} alt="Tapping along: eleven beats in, the live reading says 128 BPM while the actual tempo stays hidden." sizes="(max-width: 760px) 30vw, 14vw" />
+          <Image src={bpmTapping} placeholder="blur" alt="Tapping along: eleven beats in, the live reading says 128 BPM while the actual tempo stays hidden." sizes="(max-width: 760px) 30vw, 14vw" />
         </Phone>
         <Phone size="lead">
           <LoopVideo src="/screens/bpm-loop.mp4" poster={bpmLoop} label="A round with The Beatles' Come Together: ten taps, a live reading of 83 BPM, and Nailed it! against the actual 83." />
         </Phone>
         <Phone>
-          <Image src={bpmResult} alt="Submitted: 124 BPM guessed against an actual 124, Nailed it!" sizes="(max-width: 760px) 30vw, 14vw" />
+          <Image src={bpmResult} placeholder="blur" alt="Submitted: 124 BPM guessed against an actual 124, Nailed it!" sizes="(max-width: 760px) 30vw, 14vw" />
         </Phone>
       </div>
     ),

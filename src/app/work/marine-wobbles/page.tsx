@@ -81,6 +81,7 @@ export default function MarineWobblesCaseStudy() {
             poster={
               <Image
                 src={trailerPoster}
+                placeholder="blur"
                 alt=""
                 sizes="(max-width: 760px) 92vw, 90vw"
                 loading="eager"
@@ -120,13 +121,13 @@ export default function MarineWobblesCaseStudy() {
           </div>
           <div className="lf-phones lf-cs-wide">
             <Phone>
-              <Image src={board} alt="Level 2: a group of purple octopuses popping for 1,500 points." sizes="(max-width: 760px) 30vw, 22vw" />
+              <Image src={board} placeholder="blur" alt="Level 2: a group of purple octopuses popping for 1,500 points." sizes="(max-width: 760px) 30vw, 22vw" />
             </Phone>
             <Phone size="lead">
               <LoopVideo src="/marine-wobbles/map-sakura.mp4" poster={mapSakura} label="The Sakura Waters map, its sea moving around the island path of levels." />
             </Phone>
             <Phone>
-              <Image src={urchins} alt="Level 66: urchins and patches to clear, with 55 moves left." sizes="(max-width: 760px) 30vw, 22vw" />
+              <Image src={urchins} placeholder="blur" alt="Level 66: urchins and patches to clear, with 55 moves left." sizes="(max-width: 760px) 30vw, 22vw" />
             </Phone>
           </div>
         </section>
