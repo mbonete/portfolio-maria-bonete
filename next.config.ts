@@ -3,12 +3,14 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { NextConfig } from "next";
 
-// A hash of every file in a folder of public/, for the URLs of the renders (src/renders.ts) and of the
-// page's script (Arrival.tsx).
-function version(dir: string) {
-  const at = join(process.cwd(), "public", dir);
+// A hash of every file in some folders of public/ (only those ending in `ext`, if given), for the URLs of
+// the renders and the loops' videos (src/renders.ts) and of the page's script (Arrival.tsx).
+function version(dirs: string | string[], ext = "") {
   const h = createHash("sha256");
-  for (const f of readdirSync(at).filter((f) => !f.startsWith(".")).sort()) h.update(`${f}\0`).update(readFileSync(join(at, f)));
+  for (const dir of [dirs].flat()) {
+    const at = join(process.cwd(), "public", dir);
+    for (const f of readdirSync(at).filter((f) => !f.startsWith(".") && f.endsWith(ext)).sort()) h.update(`${f}\0`).update(readFileSync(join(at, f)));
+  }
   return h.digest("hex").slice(0, 10);
 }
 
@@ -39,6 +41,7 @@ const nextConfig: NextConfig = {
   env: {
     STUDIO_V: version("studio"),
     DESK_V: version("blog/desk"),
+    LOOPS_V: version(["screens", "marine-wobbles"], ".mp4"),
     SCRIPTS_V: version("scripts"),
   },
   async headers() {

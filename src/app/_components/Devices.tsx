@@ -1,11 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import type { Loop, Shot } from "@/content";
 import { PosterPlay, useBandVideo } from "./BandVideo";
 import LoopVideo from "./LoopVideo";
 import Phone from "./Phone";
-
-export type Shot = { src: string; w: number; h: number; alt: string };
 
 // The site at desktop width in a browser window, with the same product on a phone standing in front
 // of its corner. With a video, the window's view is fixed at 16:9 so the demo can play in exactly the
@@ -22,7 +21,7 @@ export default function Devices({
 }: {
   url?: string;
   desktop: Shot;
-  phone?: Shot | { loop: string; poster: string; label: string };
+  phone?: Shot | Loop;
   side?: Shot;
   video?: { id: string; title: string; label: string };
 }) {
@@ -42,7 +41,7 @@ export default function Devices({
           {url && <span className="lf-browser-url">{url}</span>}
         </div>
         <div className="lf-browser-view" data-video={video ? "" : undefined}>
-          <Image src={desktop.src} width={desktop.w} height={desktop.h} alt={desktop.alt} sizes="(max-width: 760px) 92vw, 52vw" />
+          <Image src={desktop.src} alt={desktop.alt} sizes="(max-width: 760px) 92vw, 52vw" />
           {video && playing && (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3`}
@@ -56,7 +55,7 @@ export default function Devices({
       </div>
       {side && (
         <div className="lf-side">
-          <Image src={side.src} width={side.w} height={side.h} alt={side.alt} sizes="(max-width: 760px) 26vw, 13vw" />
+          <Image src={side.src} alt={side.alt} sizes="(max-width: 760px) 26vw, 13vw" />
         </div>
       )}
       {phone && (
@@ -64,7 +63,7 @@ export default function Devices({
           {"loop" in phone ? (
             <LoopVideo src={phone.loop} poster={phone.poster} label={phone.label} />
           ) : (
-            <Image src={phone.src} width={phone.w} height={phone.h} alt={phone.alt} sizes="(max-width: 760px) 26vw, 13vw" />
+            <Image src={phone.src} alt={phone.alt} sizes="(max-width: 760px) 26vw, 13vw" />
           )}
         </Phone>
       )}

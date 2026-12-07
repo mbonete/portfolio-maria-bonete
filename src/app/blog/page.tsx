@@ -8,6 +8,7 @@ import Close from "@/app/_components/Close";
 import { desk } from "@/renders";
 import { share } from "@/share";
 import { DESK_PREVIEW } from "./desk-preview";
+import phoneFrame from "@public/phone-frame.webp";
 import "./blog.css";
 
 const title = "Blog";
@@ -56,7 +57,7 @@ export default function BlogPage() {
   const lead = articles.find((a) => a.lead)?.lead;
   // The phone comes in with the reports, ahead of the oak: its frame (a CSS background, found late) and
   // its screen are fetched first.
-  if (lead) preload("/phone-frame.webp", { as: "image", fetchPriority: "high" });
+  if (lead) preload(phoneFrame.src, { as: "image", fetchPriority: "high" });
 
   return (
     <div className="lf flex-1">

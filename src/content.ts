@@ -1,6 +1,22 @@
 // The site's content. Every line comes from the project repos, the CV or PRODUCT.md; nothing here is
 // invented. Copy follows the writing rules in CLAUDE.md.
 
+import type { StaticImageData } from "next/image";
+// The screenshots and the loops' posters are imported, so the build serves each under a hashed name
+// that browsers keep for a year, with its size and a small blurred copy to show while it loads.
+import qnDesktop from "@public/screens/qn-desktop.webp";
+import qnLoop from "@public/screens/qn-loop.webp";
+import doorplateDesktop from "@public/screens/doorplate-desktop.webp";
+import doorplateLoop from "@public/screens/doorplate-loop.webp";
+import switchboardDesktop from "@public/screens/switchboard-desktop.webp";
+import switchboardPanel from "@public/screens/switchboard-panel.webp";
+import promptBeachDesktop from "@public/screens/prompt-beach-desktop.webp";
+import studioloDesktop from "@public/screens/studiolo-desktop.webp";
+
+// A screenshot, and a loop recorded from a product: its video (a path in public/) and its first frame.
+export type Shot = { src: StaticImageData; alt: string };
+export type Loop = { loop: string; poster: StaticImageData; label: string };
+
 export const person = {
   name: "Maria Bonete",
   email: "mbonetedev@gmail.com", // the one on the CV
@@ -29,8 +45,8 @@ export type CaseStudy = {
   band: {
     ground: string;
     tone: "light" | "dark";
-    desktop: { src: string; w: number; h: number; alt: string };
-    phone?: { src: string; w: number; h: number; alt: string } | { loop: string; poster: string; label: string };
+    desktop: Shot;
+    phone?: Shot | Loop;
   };
 };
 
@@ -81,14 +97,12 @@ export const caseStudies: CaseStudy[] = [
       ground: "#b4492c",
       tone: "dark",
       desktop: {
-        src: "/screens/qn-desktop.webp",
-        w: 1600,
-        h: 1000,
+        src: qnDesktop,
         alt: "The manager's job page: a water heater replacement with two vendor quotes, one recommended, waiting for the owner, Alice Chen.",
       },
       phone: {
         loop: "/screens/qn-loop.mp4",
-        poster: "/screens/qn-loop.webp",
+        poster: qnLoop,
         label:
           "The owner's approval page on a phone: the two quotes, a message to the manager, then Approve and the confirmation.",
       },
@@ -138,14 +152,12 @@ export const caseStudies: CaseStudy[] = [
       ground: "#1f6b4c",
       tone: "dark",
       desktop: {
-        src: "/screens/doorplate-desktop.webp",
-        w: 1600,
-        h: 1000,
+        src: doorplateDesktop,
         alt: "A listing for a two-bedroom flat in Ruzafa, Valencia: its photos, €1,150 a month, 2 bedrooms, 1 bathroom, 78 m², and the form to write to the owner, Lucía Ferrer.",
       },
       phone: {
         loop: "/screens/doorplate-loop.mp4",
-        poster: "/screens/doorplate-loop.webp",
+        poster: doorplateLoop,
         label:
           "A renter on a phone: the Ruzafa flat from the Valencia results, then a name and email in the form to Lucía, Send, and the confirmation.",
       },
@@ -219,15 +231,11 @@ export const switchboard = {
     ground: "#f0a93b",
     tone: "light" as const,
     desktop: {
-      src: "/screens/switchboard-desktop.webp",
-      w: 1600,
-      h: 1000,
+      src: switchboardDesktop,
       alt: "Switchboard's web dashboard: an agent asking to run the rate-limit tests, with Allow once, Always allow and Deny; an agent asking whether the second email goes out on day 3 or day 5; and two agents working, with their timers.",
     },
     panel: {
-      src: "/screens/switchboard-panel.webp",
-      w: 580,
-      h: 1500,
+      src: switchboardPanel,
       alt: "The Switchboard panel in cmux: two agents that need me, two working with live timers, two finished, and three stale ones collapsed.",
     },
   },
@@ -249,9 +257,7 @@ export const promptBeach = {
     ground: "#18557a", // its deep sea at sunset
     tone: "dark" as const,
     desktop: {
-      src: "/screens/prompt-beach-desktop.webp",
-      w: 1600,
-      h: 1000,
+      src: promptBeachDesktop,
       alt: "Prompt Beach with made-up projects: a beachfront at sunset with one building per repository, each under a sign with its name, pink light beams and badges over the agents that need me, and the count of agents in each state at the top right.",
     },
   },
@@ -270,9 +276,7 @@ export const studiolo = {
     ground: "#551822", // bordeaux
     tone: "dark" as const,
     desktop: {
-      src: "/screens/studiolo-desktop.webp",
-      w: 1600,
-      h: 1000,
+      src: studioloDesktop,
       alt: "Studiolo's opening view from Raphael's viewpoint: the vaulted hall seen through a painted arch, paintings on its side walls, Bosch's Garden of Earthly Delights open in the far doorway, and two banners at the steps with the title and how to visit.",
     },
   },

@@ -8,6 +8,11 @@ import LoopVideo from "@/app/_components/LoopVideo";
 import Phone from "@/app/_components/Phone";
 import { share } from "@/share";
 import NamedPoints from "@/app/_components/NamedPoints";
+// Imported so the build serves each under a hashed name that browsers keep (src/content.ts).
+import trailerPoster from "@public/marine-wobbles/trailer-poster.webp";
+import board from "@public/marine-wobbles/board.webp";
+import mapSakura from "@public/marine-wobbles/map-sakura.webp";
+import urchins from "@public/marine-wobbles/urchins.webp";
 
 const title = "Marine Wobbles: case study";
 const description =
@@ -75,9 +80,7 @@ export default function MarineWobblesCaseStudy() {
             seconds={mw.trailerLength}
             poster={
               <Image
-                src="/marine-wobbles/trailer-poster.webp"
-                width={1600}
-                height={900}
+                src={trailerPoster}
                 alt=""
                 sizes="(max-width: 760px) 92vw, 90vw"
                 loading="eager"
@@ -117,13 +120,13 @@ export default function MarineWobblesCaseStudy() {
           </div>
           <div className="lf-phones lf-cs-wide">
             <Phone>
-              <Image src="/marine-wobbles/board.webp" width={560} height={1120} alt="Level 2: a group of purple octopuses popping for 1,500 points." sizes="(max-width: 760px) 30vw, 22vw" />
+              <Image src={board} alt="Level 2: a group of purple octopuses popping for 1,500 points." sizes="(max-width: 760px) 30vw, 22vw" />
             </Phone>
             <Phone size="lead">
-              <LoopVideo src="/marine-wobbles/map-sakura.mp4" poster="/marine-wobbles/map-sakura.webp" label="The Sakura Waters map, its sea moving around the island path of levels." />
+              <LoopVideo src="/marine-wobbles/map-sakura.mp4" poster={mapSakura} label="The Sakura Waters map, its sea moving around the island path of levels." />
             </Phone>
             <Phone>
-              <Image src="/marine-wobbles/urchins.webp" width={560} height={1120} alt="Level 66: urchins and patches to clear, with 55 moves left." sizes="(max-width: 760px) 30vw, 22vw" />
+              <Image src={urchins} alt="Level 66: urchins and patches to clear, with 55 moves left." sizes="(max-width: 760px) 30vw, 22vw" />
             </Phone>
           </div>
         </section>

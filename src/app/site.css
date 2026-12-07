@@ -352,7 +352,8 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
 /* The real product on the band's ground: phones with store screens and a loop from the game, or
    the site in a browser with the same page on a phone in front of it. */
 /* The handset is a render of a generic phone (public/phone-frame.webp, 75 by 140 units) whose
-   screen is cut out: the screenshot sits under it at the cut-out's insets, 66 by 132 units, radius 7.6. */
+   screen is cut out: the screenshot sits under it at the cut-out's insets, 66 by 132 units, radius 7.6.
+   It is linked by its path in the project, so the build serves it under a hashed name that browsers keep. */
 .lf-phone {
   position: relative;
   aspect-ratio: 75 / 140;
@@ -369,7 +370,7 @@ html[data-fonts="wait"] .lf-name { opacity: 0; }
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/phone-frame.webp") center / 100% 100% no-repeat;
+  background: url("../../public/phone-frame.webp") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 .lf-phone-screen {

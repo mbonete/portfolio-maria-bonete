@@ -11,6 +11,15 @@ import Phone from "./_components/Phone";
 import StickyTop from "./_components/StickyTop";
 import CareerScale from "./_components/CareerScale";
 import ReadingMarker from "./_components/ReadingMarker";
+// Imported so the build serves each under a hashed name that browsers keep (src/content.ts).
+import popLoop from "@public/marine-wobbles/pop-loop.webp";
+import mapSakura from "@public/marine-wobbles/map-sakura.webp";
+import level66Loop from "@public/marine-wobbles/level66-loop.webp";
+import bpmTapping from "@public/screens/bpm-tapping.webp";
+import bpmLoop from "@public/screens/bpm-loop.webp";
+import bpmResult from "@public/screens/bpm-result.webp";
+import coffeeDesktop from "@public/screens/coffee-desktop.webp";
+import coffeeLoop from "@public/screens/coffee-loop.webp";
 
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;
@@ -48,13 +57,13 @@ const bands: Band[] = [
     showcase: (
       <div className="lf-phones">
         <Phone>
-          <LoopVideo src="/marine-wobbles/pop-loop.mp4" poster="/marine-wobbles/pop-loop.webp" label="Level 2: a big group of purple octopuses pops for 1,500 points and the board falls into place." />
+          <LoopVideo src="/marine-wobbles/pop-loop.mp4" poster={popLoop} label="Level 2: a big group of purple octopuses pops for 1,500 points and the board falls into place." />
         </Phone>
         <Phone size="lead">
-          <LoopVideo src="/marine-wobbles/map-sakura.mp4" poster="/marine-wobbles/map-sakura.webp" label="The Sakura Waters map, its sea moving around the island path of levels." />
+          <LoopVideo src="/marine-wobbles/map-sakura.mp4" poster={mapSakura} label="The Sakura Waters map, its sea moving around the island path of levels." />
         </Phone>
         <Phone>
-          <LoopVideo src="/marine-wobbles/level66-loop.mp4" poster="/marine-wobbles/level66-loop.webp" label="Level 66: groups popping as the urchin and patch goals fill up." />
+          <LoopVideo src="/marine-wobbles/level66-loop.mp4" poster={level66Loop} label="Level 66: groups popping as the urchin and patch goals fill up." />
         </Phone>
       </div>
     ),
@@ -162,13 +171,13 @@ const bands: Band[] = [
     showcase: (
       <div className="lf-phones">
         <Phone>
-          <Image src="/screens/bpm-tapping.webp" width={585} height={1170} alt="Tapping along: eleven beats in, the live reading says 128 BPM while the actual tempo stays hidden." sizes="(max-width: 760px) 30vw, 14vw" />
+          <Image src={bpmTapping} alt="Tapping along: eleven beats in, the live reading says 128 BPM while the actual tempo stays hidden." sizes="(max-width: 760px) 30vw, 14vw" />
         </Phone>
         <Phone size="lead">
-          <LoopVideo src="/screens/bpm-loop.mp4" poster="/screens/bpm-loop.webp" label="A round with The Beatles' Come Together: ten taps, a live reading of 83 BPM, and Nailed it! against the actual 83." />
+          <LoopVideo src="/screens/bpm-loop.mp4" poster={bpmLoop} label="A round with The Beatles' Come Together: ten taps, a live reading of 83 BPM, and Nailed it! against the actual 83." />
         </Phone>
         <Phone>
-          <Image src="/screens/bpm-result.webp" width={585} height={1170} alt="Submitted: 124 BPM guessed against an actual 124, Nailed it!" sizes="(max-width: 760px) 30vw, 14vw" />
+          <Image src={bpmResult} alt="Submitted: 124 BPM guessed against an actual 124, Nailed it!" sizes="(max-width: 760px) 30vw, 14vw" />
         </Phone>
       </div>
     ),
@@ -189,14 +198,12 @@ const bands: Band[] = [
       <Devices
         url="the-coffee-place.vercel.app"
         desktop={{
-          src: "/screens/coffee-desktop.webp",
-          w: 1600,
-          h: 1000,
+          src: coffeeDesktop,
           alt: "The Coffee Place: \u201cSix staples. Collect the series.\u201d beside six sugar sachets, each printed in its own ink with a price and an add stamp.",
         }}
         phone={{
           loop: "/screens/coffee-loop.mp4",
-          poster: "/screens/coffee-loop.webp",
+          poster: coffeeLoop,
           label: "The Coffee Place on a phone: four drinks stamped into the cart, the Cappuccino sachet opened into its page, then the order paid and its ticket stamped PAID.",
         }}
       />

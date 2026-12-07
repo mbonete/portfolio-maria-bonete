@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Figure as FigureBlock } from "@/blog";
+import { gameScreens } from "@/articles/game-screens";
 import LevelTiers from "./LevelTiers";
 import PurchaseFlow from "./PurchaseFlow";
 
@@ -32,11 +33,11 @@ export function ScreenImage({
   priority?: boolean;
   eager?: boolean;
 }) {
+  const screen = gameScreens[figure.src];
+  if (!screen) throw new Error(`No game screen ${figure.src} in src/articles/game-screens.ts`);
   return (
     <Image
-      src={figure.src}
-      width={1080}
-      height={2160}
+      src={screen}
       alt={figure.alt}
       sizes={sizes}
       quality={90}

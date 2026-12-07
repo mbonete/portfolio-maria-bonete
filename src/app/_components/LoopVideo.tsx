@@ -1,12 +1,14 @@
 "use client";
 
+import type { StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { loopVideo } from "@/renders";
 
 // A short silent loop that plays only while it is on screen, and never under reduced motion (the
 // poster stands in for it). Its poster and video load only once the phone comes within a screen of the
 // view, so the loops further down the page don't take bandwidth from the hero on arrival. The phone's
 // screen has a fixed shape, so nothing moves when they arrive.
-export default function LoopVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+export default function LoopVideo({ src, poster, label }: { src: string; poster: StaticImageData; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
 
@@ -38,8 +40,8 @@ export default function LoopVideo({ src, poster, label }: { src: string; poster:
   return (
     <video
       ref={ref}
-      src={near ? src : undefined}
-      poster={near ? poster : undefined}
+      src={near ? loopVideo(src) : undefined}
+      poster={near ? poster.src : undefined}
       muted
       loop
       playsInline
