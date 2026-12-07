@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import { aiIntro, aiPractices, caseStudies, entries, experience, marineWobbles, person, promptBeach, studiolo, switchboard } from "@/content";
 import StudioScene from "./_components/StudioScene";
 import Arrival from "./_components/Arrival";
+import Warm from "./_components/Warm";
 import LoopVideo from "./_components/LoopVideo";
 import { BandVideo, CloseVideo } from "./_components/BandVideo";
 import Devices from "./_components/Devices";
@@ -284,6 +285,8 @@ export default function LabF() {
           }
         />
         <Arrival run="studio" />
+        {/* Once the studio is up and the page idle, the rest of the site loads in the background. */}
+        <Warm />
       </section>
 
       <main>

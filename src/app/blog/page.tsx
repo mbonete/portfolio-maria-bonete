@@ -8,6 +8,7 @@ import Close from "@/app/_components/Close";
 import { desk } from "@/renders";
 import { share } from "@/share";
 import { DESK_PREVIEW } from "./desk-preview";
+import { covers } from "./desk-renders";
 import phoneFrame from "@public/phone-frame.webp";
 import "./blog.css";
 
@@ -24,14 +25,6 @@ export const metadata: Metadata = {
 // beside them and the monstera's shadow across the desk. The desk, each report and its shadow, and the
 // leaves' shadow are renders (tools/studio/blog_desk.py); the covers' text is HTML, printed onto the card
 // with a blend, so a new article needs no new render, only a new cover colour does.
-
-// Each cover card's render, by its colour, and the card's mean colour in it (lit, so a little off the flat
-// colour), which holds the card's place under the title until the render has loaded.
-const covers: Record<string, { card: string; lit: string }> = {
-  "#63bdea": { card: "marine", lit: "#6cc7f4" },
-  "#17130f": { card: "ink", lit: "#1f1916" },
-  "#f98f99": { card: "coral", lit: "#f7949d" },
-};
 
 // Where each report lies and its turn in degrees. Wide screens: side by side, x and y in metres from the
 // middle of the desk (y up). Narrow: one above the other, nx from the middle and ty from the desk's top.
