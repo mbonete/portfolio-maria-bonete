@@ -11,7 +11,7 @@ from objects.desk_kit import (rrect, prism, loft, cylinder, transform, mesh_obje
                               mix_rgb, xyz, comb, tex, new_material, shared, principled, powder, powder_edge,
                               plastic, rubber, black_steel, TRAY_Y, TRAY_DROP, TRAY_LIP)
 
-ROOT = "/Users/mbonete/code/new-portfolio/public/"
+ROOT = "/Users/mbonete/code/new-portfolio/src/media/"
 SHOTS = {  # left landscape, right landscape, portrait
     0: ROOT + "screens/prompt-beach-desktop.webp",
     1: os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "renders", "ide.png"),  # ide.py

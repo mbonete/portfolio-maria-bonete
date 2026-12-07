@@ -17,10 +17,10 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# The loops' videos, by the same rule: their URLs carry a hash of the videos (src/renders.ts). The
-# screenshots and posters in these folders are imported instead, so the build serves them from
-# /_next/static under hashed names, which Netlify already keeps for a year. Nothing may link to a file
-# here without its hash: a browser would keep that copy for a year, whatever changes.
+# The loops' videos, by the same rule: their URLs carry a hash of the videos (src/renders.ts). These
+# folders hold only the videos. The screenshots and posters live in src/media and are imported, so the
+# build serves them from /_next/static under hashed names, which Netlify already keeps for a year. Put
+# nothing here that is linked without a hash: a browser would keep that copy for a year, whatever changes.
 [[headers]]
   for = "/screens/*"
   [headers.values]

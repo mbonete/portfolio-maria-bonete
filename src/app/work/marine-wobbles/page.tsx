@@ -9,10 +9,10 @@ import Phone from "@/app/_components/Phone";
 import { share } from "@/share";
 import NamedPoints from "@/app/_components/NamedPoints";
 // Imported so the build serves each under a hashed name that browsers keep (src/content.ts).
-import trailerPoster from "@public/marine-wobbles/trailer-poster.webp";
-import board from "@public/marine-wobbles/board.webp";
-import mapSakura from "@public/marine-wobbles/map-sakura.webp";
-import urchins from "@public/marine-wobbles/urchins.webp";
+import trailerPoster from "@/media/marine-wobbles/trailer-poster.webp";
+import board from "@/media/marine-wobbles/board.webp";
+import mapSakura from "@/media/marine-wobbles/map-sakura.webp";
+import urchins from "@/media/marine-wobbles/urchins.webp";
 
 const title = "Marine Wobbles: case study";
 const description =

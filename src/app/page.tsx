@@ -13,14 +13,14 @@ import StickyTop from "./_components/StickyTop";
 import CareerScale from "./_components/CareerScale";
 import ReadingMarker from "./_components/ReadingMarker";
 // Imported so the build serves each under a hashed name that browsers keep (src/content.ts).
-import popLoop from "@public/marine-wobbles/pop-loop.webp";
-import mapSakura from "@public/marine-wobbles/map-sakura.webp";
-import level66Loop from "@public/marine-wobbles/level66-loop.webp";
-import bpmTapping from "@public/screens/bpm-tapping.webp";
-import bpmLoop from "@public/screens/bpm-loop.webp";
-import bpmResult from "@public/screens/bpm-result.webp";
-import coffeeDesktop from "@public/screens/coffee-desktop.webp";
-import coffeeLoop from "@public/screens/coffee-loop.webp";
+import popLoop from "@/media/marine-wobbles/pop-loop.webp";
+import mapSakura from "@/media/marine-wobbles/map-sakura.webp";
+import level66Loop from "@/media/marine-wobbles/level66-loop.webp";
+import bpmTapping from "@/media/screens/bpm-tapping.webp";
+import bpmLoop from "@/media/screens/bpm-loop.webp";
+import bpmResult from "@/media/screens/bpm-result.webp";
+import coffeeDesktop from "@/media/screens/coffee-desktop.webp";
+import coffeeLoop from "@/media/screens/coffee-loop.webp";
 
 
 const ext = { target: "_blank", rel: "noreferrer" } as const;

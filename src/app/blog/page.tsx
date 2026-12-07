@@ -9,7 +9,7 @@ import { desk } from "@/renders";
 import { share } from "@/share";
 import { DESK_PREVIEW } from "./desk-preview";
 import { covers } from "./desk-renders";
-import phoneFrame from "@public/phone-frame.webp";
+import phoneFrame from "@/media/phone-frame.webp";
 import "./blog.css";
 
 const title = "Blog";
